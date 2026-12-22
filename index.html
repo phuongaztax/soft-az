@@ -5,7 +5,24 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AZ App Studio – Làm web app theo yêu cầu</title>
 <meta name="description" content="AZ App Studio – làm web app, phần mềm quản lý và website theo yêu cầu. Góc kiến thức công nghệ miễn phí: video, slide, trắc nghiệm.">
+<link rel="canonical" href="https://soft-az.online/">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#0B0D12">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="vi_VN">
+<meta property="og:site_name" content="AZ App Studio">
+<meta property="og:title" content="AZ App Studio – Làm web app theo yêu cầu">
+<meta property="og:description" content="Làm web app, phần mềm quản lý và website theo yêu cầu. Góc kiến thức công nghệ miễn phí.">
+<meta property="og:url" content="https://soft-az.online/">
+<meta property="og:image" content="https://soft-az.online/assets/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Organization","name":"AZ App Studio","url":"https://soft-az.online/","telephone":"+84941228567","description":"Làm web app, phần mềm quản lý và website theo yêu cầu."}
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
 <style>
 body{margin:0;background:#0B0D12}
@@ -14,11 +31,19 @@ input,textarea{font:inherit}
 @keyframes marq{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 @keyframes floaty{from{transform:translateY(0)}50%{transform:translateY(-10px)}to{transform:translateY(0)}}
 @media (prefers-reduced-motion: reduce){.mq,.fl{animation:none !important}}
-@media (max-width: 640px){h1{font-size:42px !important;letter-spacing:-1px !important}h2{font-size:32px !important;letter-spacing:-0.5px !important}}
+@media (max-width: 640px){h1{font-size:42px !important;letter-spacing:-1px !important}h2{font-size:32px !important;letter-spacing:-0.5px !important}.lh{padding:36px 18px !important;gap:32px !important}.lh form{padding:22px 18px !important}.lh a[href^="tel:"]{font-size:34px !important;white-space:nowrap}}
 </style>
 </head>
 <body>
 <div id="app"></div>
+<noscript>
+<div style="max-width:720px;margin:0 auto;padding:48px 24px;color:#F2F3EE;font:18px/1.6 system-ui,sans-serif">
+<h1>AZ App Studio – Làm web app theo yêu cầu</h1>
+<p>Website và landing page, web app quản lý nội bộ, phần mềm kế toán – thuế, tự động hóa công việc.</p>
+<p>Điện thoại / Zalo: <a href="tel:0941228567">0941 228 567</a></p>
+<p>Hãy bật JavaScript để xem đầy đủ trang.</p>
+</div>
+</noscript>
 
 <!-- KHUÔN MẪU TRANG: sửa chữ, màu, bố cục trực tiếp ở đây -->
 <template id="tpl">
@@ -167,13 +192,13 @@ input,textarea{font:inherit}
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; align-items: stretch">
 <div style="background: #161A22; border: 1px solid #2A2F3A; border-radius: 22px; padding: 34px; display: flex; flex-direction: column; gap: 16px">
 <h3 style="margin: 0; font-size: 20px">Website / Landing page</h3>
-<div style="font-size: 40px; font-weight: 900">[GIÁ]</div>
+<div style="font-size: 40px; font-weight: 900">Liên hệ</div>
 <div style="font-size: 15px; line-height: 1.9; color: #C9CBC4"><div>✓ Giao diện đẹp trên điện thoại</div><div>✓ Chuẩn SEO cơ bản</div><div>✓ Form nhận khách hàng</div></div>
 </div>
 <div style="background: #C6F432; color: #0B0D12; border-radius: 22px; padding: 34px; display: flex; flex-direction: column; gap: 16px; position: relative">
 <span style="align-self: flex-start; background: #0B0D12; color: #C6F432; font-size: 13px; font-weight: 700; padding: 5px 12px; border-radius: 999px">Được chọn nhiều nhất</span>
 <h3 style="margin: 0; font-size: 20px">Web app nghiệp vụ</h3>
-<div style="font-size: 40px; font-weight: 900">[GIÁ]</div>
+<div style="font-size: 40px; font-weight: 900">Liên hệ</div>
 <div style="font-size: 15px; line-height: 1.9; font-weight: 500"><div>✓ Làm theo quy trình riêng của bạn</div><div>✓ Nhiều người dùng, phân quyền</div><div>✓ Xuất Excel, mẫu biểu, báo cáo</div></div>
 </div>
 <div style="background: #161A22; border: 1px solid #2A2F3A; border-radius: 22px; padding: 34px; display: flex; flex-direction: column; gap: 16px">
@@ -375,18 +400,19 @@ input,textarea{font:inherit}
 
 <!-- Contact -->
 <section id="lien-he" style="max-width: 1240px; margin: 0 auto; padding: 90px 24px 100px">
-<div style="background: #C6F432; color: #0B0D12; border-radius: 32px; padding: 56px 48px; display: flex; flex-wrap: wrap; gap: 48px">
+<div class="lh" style="background: #C6F432; color: #0B0D12; border-radius: 32px; padding: 56px 48px; display: flex; flex-wrap: wrap; gap: 48px">
 <div style="flex: 1 1 380px; min-width: 0; display: flex; flex-direction: column; gap: 20px">
 <h2 style="margin: 0; font-size: 52px; line-height: 1.05; font-weight: 900; letter-spacing: -1.5px">Có ý tưởng? Nói với chúng tôi trong 5 phút.</h2>
 <p style="margin: 0; font-size: 18px; line-height: 1.6; font-weight: 500">Tư vấn miễn phí, báo giá trong ngày làm việc.</p>
 <a href="tel:0941228567" style="align-self: flex-start; color: #0B0D12; text-decoration: none; font-size: 40px; font-weight: 900; letter-spacing: -1px">0941 228 567</a>
 <div style="font-size: 15px; line-height: 1.8; font-weight: 500"><div>Gọi điện hoặc nhắn Zalo cùng số</div><div>Thứ 2 – Thứ 6 · 8:00 – 17:00</div></div>
 </div>
-<form style="flex: 1 1 420px; min-width: 0; background: #0B0D12; color: #F2F3EE; border-radius: 22px; padding: 32px; display: flex; flex-direction: column; gap: 16px">
-<label style="display: flex; flex-direction: column; gap: 8px; font-size: 14px; font-weight: 600">Họ tên<input type="text" placeholder="Nguyễn Văn A" style="padding: 15px; border: 1px solid #3A3F4A; border-radius: 12px; font-size: 16px; background: #161A22; color: #F2F3EE"></label>
-<label style="display: flex; flex-direction: column; gap: 8px; font-size: 14px; font-weight: 600">Số điện thoại / Zalo<input type="tel" placeholder="09xx xxx xxx" style="padding: 15px; border: 1px solid #3A3F4A; border-radius: 12px; font-size: 16px; background: #161A22; color: #F2F3EE"></label>
-<label style="display: flex; flex-direction: column; gap: 8px; font-size: 14px; font-weight: 600">Bạn muốn làm phần mềm gì?<textarea rows="4" placeholder="VD: quản lý kho cho cửa hàng, in phiếu nhập – xuất…" style="padding: 15px; border: 1px solid #3A3F4A; border-radius: 12px; font-size: 16px; background: #161A22; color: #F2F3EE; resize: vertical"></textarea></label>
-<button type="button" style="font: inherit; background: #C6F432; color: #0B0D12; border: 0; border-radius: 14px; padding: 18px; font-size: 17px; font-weight: 800; cursor: pointer; min-height: 56px">Gửi yêu cầu – nhận tư vấn</button>
+<form onSubmit="{{guiYeuCau}}" style="flex: 1 1 420px; min-width: 0; background: #0B0D12; color: #F2F3EE; border-radius: 22px; padding: 32px; display: flex; flex-direction: column; gap: 16px">
+<label style="display: flex; flex-direction: column; gap: 8px; font-size: 14px; font-weight: 600">Họ tên<input type="text" name="ten" required maxlength="100" autocomplete="name" placeholder="Nguyễn Văn A" style="padding: 15px; border: 1px solid #3A3F4A; border-radius: 12px; font-size: 16px; background: #161A22; color: #F2F3EE"></label>
+<label style="display: flex; flex-direction: column; gap: 8px; font-size: 14px; font-weight: 600">Số điện thoại / Zalo<input type="tel" name="dienThoai" required maxlength="20" pattern="[0-9+ .\-]{9,20}" title="Nhập số điện thoại, ít nhất 9 chữ số" autocomplete="tel" placeholder="09xx xxx xxx" style="padding: 15px; border: 1px solid #3A3F4A; border-radius: 12px; font-size: 16px; background: #161A22; color: #F2F3EE"></label>
+<label style="display: flex; flex-direction: column; gap: 8px; font-size: 14px; font-weight: 600">Bạn muốn làm phần mềm gì?<textarea name="nhuCau" rows="4" maxlength="1500" placeholder="VD: quản lý kho cho cửa hàng, in phiếu nhập – xuất…" style="padding: 15px; border: 1px solid #3A3F4A; border-radius: 12px; font-size: 16px; background: #161A22; color: #F2F3EE; resize: vertical"></textarea></label>
+<button type="submit" disabled="{{dangGui}}" style="font: inherit; background: #C6F432; color: #0B0D12; border: 0; border-radius: 14px; padding: 18px; font-size: 17px; font-weight: 800; cursor: pointer; min-height: 56px">{{nutGui}}</button>
+<div role="status" style="font-size: 15px; line-height: 1.6; color: #E3E5DE"><sc-if value="{{formMsg}}"><span>{{formMsg}}</span></sc-if><sc-if value="{{formZalo}}"><div style="margin-top: 10px; padding: 14px; border: 1px solid #3A3F4A; border-radius: 12px; white-space: pre-wrap; overflow-wrap: anywhere">{{formText}}</div><a href="{{zaloHref}}" target="_blank" rel="noopener" style="display: inline-block; margin-top: 10px; padding: 10px 0; font-weight: 700">Mở Zalo {{zaloSo}} →</a></sc-if></div>
 </form>
 </div>
 </section>
@@ -400,6 +426,7 @@ input,textarea{font:inherit}
 </div>
 </template>
 
+<script src="js/config.js"></script>
 <script src="js/runtime.js"></script>
 <script src="js/app.js"></script>
 </body>

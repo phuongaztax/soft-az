@@ -3,7 +3,35 @@
  * các bài học trong mục Kiến thức (LESSONS_BASE) và bài thêm mới (lessonsExtra).
  */
 class Component extends DCLogic {
-  constructor(props) { super(props); let done = {}; try { done = JSON.parse(window.localStorage.getItem('az_kt_done') || '{}') || {}; } catch (e) { done = {}; } this.state = { cat: 'all', open: 0, read: -1, les: 0, step: 'video', sl: 0, qi: 0, qpick: -1, score: 0, qdone: false, done }; }
+  constructor(props) { super(props); let done = {}; try { done = JSON.parse(window.localStorage.getItem('az_kt_done') || '{}') || {}; } catch (e) { done = {}; } this.state = { cat: 'all', open: 0, read: -1, les: 0, step: 'video', sl: 0, qi: 0, qpick: -1, score: 0, qdone: false, done, form: 'idle', formText: '' }; }
+  // Form tư vấn: có formEndpoint thì gửi vào Google Sheet; không có (hoặc lỗi) thì chuyển sang Zalo.
+  guiYeuCau(e) {
+    e.preventDefault();
+    if (this.state.form === 'sending') return;
+    const form = e.target, cfg = window.AZ_CONFIG;
+    const val = (k) => form.elements[k].value.trim();
+    const d = { ten: val('ten'), dienThoai: val('dienThoai'), nhuCau: val('nhuCau') };
+    const text = 'Yêu cầu tư vấn từ web\nHọ tên: ' + d.ten + '\nSĐT/Zalo: ' + d.dienThoai + '\nNhu cầu: ' + (d.nhuCau || '(chưa ghi)');
+    if (!cfg.formEndpoint) {
+      const copied = this.chep(text);
+      this.setState({ form: copied ? 'zalo' : 'zalo-tay', formText: text });
+      window.open('https://zalo.me/' + cfg.zalo, '_blank', 'noopener');
+      return;
+    }
+    this.setState({ form: 'sending' });
+    // Không đặt Content-Type JSON: Apps Script không trả lời được yêu cầu CORS preflight
+    fetch(cfg.formEndpoint, { method: 'POST', body: JSON.stringify(d) })
+      .then((r) => r.json())
+      .then((r) => { if (!r.ok) throw new Error('Chưa lưu được'); form.reset(); this.setState({ form: 'sent' }); })
+      .catch(() => this.setState({ form: 'error', formText: text }));
+  }
+  chep(text) {
+    const t = document.createElement('textarea');
+    t.value = text; t.style.cssText = 'position:fixed;top:0;opacity:0';
+    document.body.appendChild(t); t.select();
+    let ok = false; try { ok = document.execCommand('copy'); } catch (err) { ok = false; }
+    t.remove(); return ok;
+  }
   renderVals() {
     const projects = [
       { cat: 'Giáo dục', bg: '#FFE07A', live: true, url: 'https://hoctienganheasy.com/', host: 'hoctienganheasy.com', name: 'Học Tiếng Anh Easy', desc: 'Học tiếng Anh miễn phí từ A1 đến C2: từ vựng có hình và âm thanh, ngữ pháp, luyện hội thoại, đề thi thử, TOEIC.' },
@@ -27,7 +55,7 @@ class Component extends DCLogic {
     const faqData = [
       ['Tôi không rành công nghệ, có làm được không?', 'Được. Bạn chỉ cần kể công việc bằng lời và gửi file Excel đang dùng; phần kỹ thuật chúng tôi lo hết, kể cả tên miền và đưa web lên mạng.'],
       ['Phần mềm được làm bằng công nghệ gì?', 'Web app viết bằng HTML, CSS, JavaScript, dữ liệu lưu dạng JSON hoặc cơ sở dữ liệu. Chạy trên mọi trình duyệt máy tính và điện thoại, mọi tính năng đều được kiểm tra với số liệu thật trước khi bàn giao.'],
-      ['Bao lâu thì có bản dùng thử?', 'Với web app nghiệp vụ thông thường, bạn có bản mẫu để bấm thử sau [SỐ NGÀY] ngày làm việc.'],
+      ['Bao lâu thì có bản dùng thử?', 'Tùy phạm vi công việc. Thời gian cụ thể được thống nhất với bạn khi báo giá, trước khi bắt đầu làm.'],
       ['Sau bàn giao muốn thêm tính năng thì sao?', 'Chúng tôi tiếp tục hỗ trợ, báo giá riêng cho từng phần bổ sung, không bắt buộc gói bảo trì.']
     ];
     const names = projects.map((p) => p.name);
@@ -113,6 +141,11 @@ class Component extends DCLogic {
       nextArt: () => this.setState({ read: (st.read + 1) % Math.max(1, reads.length) })
     };
     return {
+      guiYeuCau: (e) => this.guiYeuCau(e),
+      dangGui: st.form === 'sending', nutGui: st.form === 'sending' ? 'Đang gửi…' : 'Gửi yêu cầu – nhận tư vấn',
+      formMsg: { zalo: 'Đã chép nội dung. Bạn dán vào khung chat Zalo rồi bấm gửi để hoàn tất.', 'zalo-tay': 'Bạn chép nội dung dưới đây, dán vào khung chat Zalo rồi bấm gửi để hoàn tất.', sent: 'Đã nhận yêu cầu. Chúng tôi sẽ liên hệ với bạn sớm.', error: 'Chưa gửi được. Bạn chép nội dung dưới đây và gửi qua Zalo giúp chúng tôi.' }[st.form] || '',
+      formZalo: ['zalo', 'zalo-tay', 'error'].includes(st.form), formText: st.formText,
+      zaloHref: 'https://zalo.me/' + window.AZ_CONFIG.zalo, zaloSo: window.AZ_CONFIG.zalo,
       marq: names.concat(names),
       ...kt,
       shown: cur === 'all' ? projects : projects.filter((p) => p.cat === cur),

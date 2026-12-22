@@ -1,0 +1,32 @@
+# AZ App Studio – soft-az.online
+
+Trang tĩnh một trang giới thiệu dịch vụ làm web app, kèm mục Kiến thức (bài học). HTML + JavaScript thuần, không build, không thư viện. Nội dung bằng tiếng Việt.
+
+## Lệnh
+- Kiểm tra (chạy sau mỗi lần sửa): `node scripts/kiem-tra.js`
+- Xem thử: `python -m http.server 5500`, mở http://localhost:5500
+
+## Muốn sửa gì thì mở file nào
+| Việc | File |
+|---|---|
+| Chữ, màu, bố cục, bảng giá, thẻ SEO | `index.html` |
+| Dự án (`projects`), hỏi đáp (`faqData`), dịch vụ (`services`), xử lý form (`guiYeuCau`) | `js/app.js` |
+| Bài học | `js/app.js`, dùng skill `them-bai-hoc` |
+| Số Zalo, nơi nhận form | `js/config.js` |
+| Lưu form vào Google Sheet | `tools/google-sheet-form.gs` |
+| Bộ hiển thị khuôn mẫu | `js/runtime.js` (hạn chế sửa) |
+
+Số điện thoại hiển thị trên trang nằm trong `index.html` (nhiều chỗ, gồm cả JSON-LD), đổi số thì sửa cả ở đó và `js/config.js`.
+
+## Khuôn mẫu
+Giao diện nằm trong `<template id="tpl">`, giá trị lấy từ `renderVals()` trong `js/app.js`.
+- `{{ten}}` hoặc `{{x.ten}}`: chỉ là đường dẫn tới giá trị, **không viết được biểu thức**. Cần tính toán thì tính trong `renderVals()`.
+- `<sc-for list="{{ds}}" as="x">`, `<sc-if value="{{dk}}">` (không có else), `onClick="{{ham}}"`.
+- Đổi trạng thái bằng `this.setState({...})`, trang tự vẽ lại.
+- Thuộc tính nhận `false` hoặc `null` sẽ bị bỏ (trừ `aria-*`).
+- Style viết inline; `<style>` ở đầu trang chỉ chứa animation và chỉnh cho điện thoại.
+
+## Quy tắc
+- `js/app.js` có một dòng dài hơn 27.000 ký tự (`LESSONS_BASE`): tìm bằng grep, đừng đọc cả file.
+- Không tự đặt giá, thời hạn hay cam kết với khách. Thiếu thông tin thì hỏi chủ trang.
+- Trang công khai: không để khóa bí mật trong mã.

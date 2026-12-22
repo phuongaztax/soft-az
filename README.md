@@ -13,6 +13,7 @@ Trang web tĩnh (HTML + CSS + JavaScript thuần), không cần cài đặt thư
 ```
 index.html          Khuôn mẫu trang: chữ, màu, bố cục (nằm trong <template id="tpl">)
 js/app.js           Dữ liệu và xử lý: dự án, dịch vụ, hỏi đáp, các bài học, trắc nghiệm
+js/config.js        Số Zalo, nơi nhận form
 js/runtime.js       Bộ hiển thị nhỏ (không cần sửa)
 assets/img/         Ảnh minh họa
 assets/slides/      Ảnh từng trang slide của 4 bài học
@@ -21,7 +22,7 @@ assets/tai-lieu/    File PDF và PowerPoint cho người học tải về
 ```
 
 ## Sửa nội dung thường gặp
-- **Chữ, tiêu đề, số điện thoại, bảng giá:** tìm trong `index.html` (Ctrl+F), ví dụ tìm `[GIÁ]` hoặc `0941 228 567`.
+- **Chữ, tiêu đề, số điện thoại, bảng giá:** tìm trong `index.html` (Ctrl+F), ví dụ tìm `Liên hệ` (giá) hoặc `0941 228 567`.
 - **Danh sách dự án:** `js/app.js`, mảng `projects`. Dự án có link thêm `live: true, url: '...'`.
 - **Câu hỏi thường gặp:** `js/app.js`, mảng `faqData`.
 - **Bài học trong mục Kiến thức:** `js/app.js`, mảng `LESSONS_BASE` (4 bài có video, slide).
@@ -37,6 +38,8 @@ assets/tai-lieu/    File PDF và PowerPoint cho người học tải về
 Tải cả thư mục lên hosting tĩnh (hosting cPanel, Netlify, Vercel, GitHub Pages…). File chính là `index.html`.
 
 ## Lưu ý
-- Form "Gửi yêu cầu tư vấn" hiện chỉ là giao diện, chưa gửi đi đâu. Cần nối với email, Google Sheet hoặc Zalo.
+- Form "Gửi yêu cầu tư vấn" chép sẵn nội dung và mở Zalo để khách dán gửi. Muốn tự lưu vào Google Sheet: làm theo `tools/google-sheet-form.gs` rồi điền `formEndpoint` trong `js/config.js`.
+- Trước khi đăng, chạy `node scripts/kiem-tra.js` để kiểm tra lỗi (cần Node.js).
+- Tên miền `https://soft-az.online/` được ghi trong `index.html`, `robots.txt`, `sitemap.xml`; đổi tên miền thì sửa cả ba.
 - Tiến độ học (bài đã xong, điểm) được lưu trên trình duyệt của từng người học (localStorage).
 - Phông chữ Be Vietnam Pro và JetBrains Mono tải từ Google Fonts nên cần Internet.
