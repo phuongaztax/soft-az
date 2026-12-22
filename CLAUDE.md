@@ -34,4 +34,4 @@ Giao diện nằm trong `<template id="tpl">`, giá trị lấy từ `renderVals
 - Trang công khai: không để khóa bí mật trong mã.
 - Trang trong `mau/` dùng tên, giá, số điện thoại ví dụ, có `noindex` và thanh "Trang mẫu". Không thêm đánh giá khách hàng hay số liệu bịa. Mỗi mẫu có phong cách riêng, không dùng chung màu và phông.
 - Thư mục `mau/` được đăng riêng lên Vercel (dự án `az-landing-mau`). Sửa mẫu xong phải đăng lại: `cd mau && vercel deploy --prod`. Thêm mẫu thì thêm vào `MAU_LP` kèm ảnh chụp 800x600.
-- Ảnh trang mẫu do Codex tạo (`1.jpg`–`3.jpg` trong từng thư mục).
+- Ảnh trang mẫu do Codex tạo (`1.jpg`, `2.jpg`… trong từng thư mục).

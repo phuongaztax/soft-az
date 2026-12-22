@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Nhà phố Rạch Xanh (trang mẫu)</title>
+<meta name="description" content="Mẫu landing page bán nhà, căn hộ, đất nền.">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300..600&family=Figtree:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../chung.css">
+<style>
+body{font:18px/1.6 Figtree,sans-serif;color:#3A1F3D;background:#fff}
+h1,h2,.gia{font-family:Fraunces,serif;font-weight:400;letter-spacing:-.02em;line-height:1.08}
+.w{max-width:1180px;margin:auto;padding-inline:24px}
+.hero{background:#F8CFC0}.hero .w{display:grid;grid-template-columns:7fr 4fr;gap:40px;align-items:end;padding-block:56px 40px}
+h1{font-size:clamp(44px,7vw,92px)}.hero img{width:100%;height:min(66vh,600px);object-fit:cover;object-position:50% 60%}
+.gia{font-size:clamp(34px,4vw,50px)}.btn{display:inline-block;background:#3A1F3D;color:#fff;border:0;padding:16px 26px;font-weight:600;text-decoration:none;margin-top:18px}.btn:hover{background:#6B3A62}
+h2{font-size:clamp(34px,4.6vw,58px)}
+.tt{display:grid;grid-template-columns:5fr 6fr;gap:64px;padding-block:96px;align-items:center}.tt dl{display:grid;grid-template-columns:auto 1fr;margin-top:28px}.tt dt,.tt dd{padding:14px 0;border-bottom:1px solid #DCC5CF}.tt dd{text-align:right;font-weight:600}
+.vay{background:#3A1F3D;color:#fff;padding-block:88px}.vay .g{display:grid;grid-template-columns:1fr 1fr;gap:64px;margin-top:36px}.vay label{display:block;margin-bottom:26px}.vay output{float:right;font-weight:600}.vay input{width:100%;height:36px;accent-color:#F8CFC0}
+.kq{font:300 clamp(46px,6vw,82px)/1 Fraunces,serif;color:#F8CFC0;margin:10px 0 18px;letter-spacing:-.03em}
+.xem{display:grid;grid-template-columns:1fr 1fr;gap:64px;padding-block:96px}form{display:grid;gap:16px}form label{display:grid;gap:6px;font-weight:600}form input{border:0;border-bottom:2px solid #3A1F3D;padding:12px 0;background:none;width:100%}
+:focus-visible{outline:3px solid #D9705A;outline-offset:3px}
+@media(max-width:760px){.hero .w,.tt,.vay .g,.xem{grid-template-columns:1fr;gap:32px}.tt,.xem{padding-block:64px}.hero img{height:50vh}}
+</style></head><body>
+<div class="tm"><span>Trang mẫu của AZ App Studio. Tên, giá và số điện thoại chỉ là ví dụ.</span><a href="https://zalo.me/0941228567" target="_blank" rel="noopener">Dùng mẫu này</a></div>
+<main><section class="hero"><div class="w"><h1>Về nhà lúc trời còn sáng</h1><div><p>Nhà phố 3 tầng, hẻm ô tô, cách chợ và trường học vài phút đi bộ.</p><p class="gia">6,2 tỷ</p><a class="btn" href="#xem-nha">Hẹn xem nhà</a></div></div><img src="1.jpg" alt="Nhà phố ba tầng lúc hoàng hôn, cửa sổ sáng đèn"></section>
+<section class="w tt"><div><h2>Căn nhà gồm những gì</h2><dl><dt>Diện tích đất</dt><dd>5 × 16 m</dd><dt>Diện tích sử dụng</dt><dd>210 m²</dd><dt>Phòng ngủ</dt><dd>4 phòng</dd><dt>Chỗ đậu xe</dt><dd>1 ô tô trong nhà</dd><dt>Hướng</dt><dd>Đông Nam</dd><dt>Giấy tờ</dt><dd>Sổ hồng riêng</dd></dl></div><img src="2.jpg" alt="Phòng khách có cửa sổ cao và cầu thang gỗ"></section>
+<section class="vay"><div class="w"><h2>Mỗi tháng trả bao nhiêu?</h2><div class="g"><div><label>Trả trước <output id="o1"></output><input type="range" id="a" min="20" max="80" step="5" value="40"></label><label>Thời gian vay <output id="o2"></output><input type="range" id="b" min="5" max="30" value="20"></label><label>Lãi suất mỗi năm <output id="o3"></output><input type="range" id="c" min="5" max="14" step="0.5" value="9"></label></div><div aria-live="polite"><p>Trả góp đều mỗi tháng khoảng</p><p class="kq" id="kq"></p><p id="ct"></p><p style="margin-top:14px">Con số để tham khảo. Lãi suất thực tế do ngân hàng quyết định.</p></div></div></div></section>
+<section class="w xem" id="xem-nha"><div><h2>Hẹn xem nhà</h2><p style="margin-top:18px">Có người dẫn xem mỗi ngày, 8:00 đến 18:00.<br>18 Đường Mẫu, TP. Thủ Đức<br>0900 000 000</p></div><form><label>Họ tên<input required autocomplete="name"></label><label>Số điện thoại<input type="tel" required autocomplete="tel"></label><label>Ngày muốn xem<input type="date"></label><button class="btn">Hẹn xem nhà</button><p role="status"></p></form></section></main>
+<script>
+const $=i=>document.getElementById(i),vnd=n=>Math.round(n).toLocaleString('vi-VN')+'đ';
+const G=6.2e9;function tinh(){const p=+$('a').value,n=+$('b').value*12,r=+$('c').value/1200,v=G*(1-p/100),m=v*r/(1-Math.pow(1+r,-n));$('o1').textContent=p+'%';$('o2').textContent=$('b').value+' năm';$('o3').textContent=$('c').value.replace('.',',')+'%';$('kq').textContent=(m/1e6).toLocaleString('vi-VN',{maximumFractionDigits:1})+' triệu';$('ct').textContent='Trả trước '+(G*p/1e11).toLocaleString('vi-VN',{maximumFractionDigits:2})+' tỷ, vay '+(v/1e9).toLocaleString('vi-VN',{maximumFractionDigits:2})+' tỷ.'}
+['a','b','c'].forEach(i=>$(i).oninput=tinh);tinh();
+</script>
+<script src="../chung.js"></script></body></html>

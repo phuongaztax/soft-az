@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Nhà Bông chăm mẹ và bé (trang mẫu)</title>
+<meta name="description" content="Mẫu landing page cho dịch vụ chăm sóc mẹ và bé.">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@500;700&family=Nunito+Sans:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../chung.css">
+<style>
+body{font:18px/1.7 'Nunito Sans',sans-serif;color:#5A2A38;background:#FFE9E0}
+h1,h2,h3,.logo{font-family:Comfortaa,sans-serif;font-weight:700;line-height:1.22;letter-spacing:-.03em}
+.w{max-width:1080px;margin:auto;padding-inline:24px}.top{display:flex;justify-content:space-between;align-items:center;padding-block:20px}.logo{font-size:22px}
+.hero{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:52px;padding-block:28px 84px}.hero img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:999px 999px 40px 40px}
+h1{font-size:clamp(36px,4.8vw,60px)}h2{font-size:clamp(30px,3.8vw,46px)}.hero p{margin:20px 0 26px}
+.btn{display:inline-block;background:#8C3650;color:#fff;border:0;border-radius:999px;padding:14px 28px;font-weight:700;text-decoration:none}.btn:hover{background:#5A2A38}
+.tuan{background:#CFE4F3;border-radius:64px 64px 0 0;padding-block:76px}.tuan input{width:100%;height:44px;accent-color:#8C3650;margin-top:22px}.moc{display:flex;justify-content:space-between;font-weight:700}
+.nd{display:grid;grid-template-columns:1fr 1fr 1fr;gap:36px;margin-top:36px}.nd h3{font-size:21px;margin-bottom:8px}
+.goi{background:#fff;padding-block:80px}.goi .g{display:grid;grid-template-columns:5fr 6fr;gap:56px;align-items:center}.goi img{border-radius:40px 40px 40px 200px;aspect-ratio:1;object-fit:cover}.goi li{padding:20px 0;border-bottom:1px solid #EBC9BF}.goi li b{float:right;padding-left:16px}
+.hen{display:grid;grid-template-columns:1fr 1fr;gap:56px;padding-block:84px}form{display:grid;gap:14px}label{display:grid;gap:6px;font-weight:700}form input{border:0;border-radius:18px;padding:14px 18px;background:#fff;width:100%}
+:focus-visible{outline:3px solid #8C3650;outline-offset:3px}
+@media(max-width:760px){.hero,.nd,.goi .g,.hen{grid-template-columns:1fr;gap:28px}.hero{padding-bottom:56px}.tuan{border-radius:36px 36px 0 0}.tuan,.goi,.hen{padding-block:56px}}
+</style></head><body>
+<div class="tm"><span>Trang mẫu của AZ App Studio. Tên, giá và số điện thoại chỉ là ví dụ.</span><a href="https://zalo.me/0941228567" target="_blank" rel="noopener">Dùng mẫu này</a></div>
+<div class="w top"><span class="logo">Nhà Bông</span><span>0900 000 000</span></div>
+<main><section class="w hero"><div><h1>Có người đỡ một tay trong những tuần đầu</h1><p>Cô chăm sóc đến tận nhà, tắm bé, giúp mẹ nghỉ ngơi và chỉ người nhà cách làm.</p><a class="btn" href="#hen">Hẹn cô đến nhà</a></div><img src="1.jpg" alt="Góc phòng em bé với nôi gỗ và chăn màu đào"></section>
+<section class="tuan"><div class="w"><h2 id="tt"></h2><input type="range" min="1" max="12" value="2" id="t" aria-label="Bé được mấy tuần"><div class="moc"><span>1 tuần</span><span>12 tuần</span></div><div class="nd" aria-live="polite"><div><h3>Với bé</h3><p id="n1"></p></div><div><h3>Với mẹ</h3><p id="n2"></p></div><div><h3>Với cả nhà</h3><p id="n3"></p></div></div><p style="margin-top:32px">Bé sốt, bỏ bú, khó đánh thức hoặc mẹ ra máu nhiều: hãy đến cơ sở y tế ngay. Dịch vụ này không thay thế bác sĩ.</p></div></section>
+<section class="goi"><div class="w g"><img src="2.jpg" alt="Tay gấp quần áo và khăn em bé"><div><h2>Chọn theo số buổi</h2><ul><li>Một buổi, 90 phút <b>350.000đ</b></li><li>Gói 7 buổi <b>2.300.000đ</b></li><li>Gói 15 buổi <b>4.600.000đ</b></li><li>Trông đêm, 21:00 đến 6:00 <b>900.000đ</b></li></ul><p style="margin-top:18px">Muốn đổi cô chăm sóc, bạn chỉ cần nhắn trước một ngày.</p></div></div></section>
+<section class="w hen" id="hen"><div><h2>Hẹn cô đến nhà</h2><p style="margin-top:16px">Buổi đầu, cô đến sớm 15 phút để hỏi thăm và xem chỗ tắm bé.</p></div><form><label>Họ tên<input required autocomplete="name"></label><label>Số điện thoại<input type="tel" required autocomplete="tel"></label><label>Bé được mấy tuần, hoặc ngày dự sinh<input required></label><button class="btn">Hẹn cô đến nhà</button><p role="status"></p></form></section></main>
+<script>
+const $=i=>document.getElementById(i),vnd=n=>Math.round(n).toLocaleString('vi-VN')+'đ';
+const B=[[2,'Tắm nhẹ, giữ ấm, giữ vùng rốn khô và sạch.','Nghỉ ngơi, hỗ trợ tư thế cho bú, chuẩn bị bữa ăn nhẹ.','Chỉ cách bế, thay tã và vỗ ợ.'],[6,'Tắm bé, thay đồ, giúp bé quen giờ ngủ.','Trông bé để mẹ ngủ bù, vận động nhẹ khi bác sĩ đồng ý.','Chia ca đêm và việc nhà cho đỡ mệt.'],[12,'Cho bé nằm sấp chơi khi thức, có người lớn trông.','Sắp lại giờ sinh hoạt, chuẩn bị khi mẹ đi làm lại.','Ông bà, ba bé tự tắm bé, cô đứng cạnh hỗ trợ.']];
+function ve(){const t=+$('t').value,b=B.find(x=>t<=x[0]);$('tt').textContent=`Bé được ${t} tuần, cô sẽ giúp gì?`;for(let i=1;i<4;i++)$('n'+i).textContent=b[i]}$('t').oninput=ve;ve();
+</script>
+<script src="../chung.js"></script></body></html>

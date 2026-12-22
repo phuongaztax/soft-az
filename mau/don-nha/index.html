@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Nhà Sạch Tinh (trang mẫu)</title>
+<meta name="description" content="Mẫu landing page cho dịch vụ dọn dẹp nhà cửa.">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../chung.css">
+<style>
+body{font:500 18px/1.6 Quicksand,sans-serif;color:#0B2E4F;background:#fff}
+.w{max-width:1120px;margin:auto;padding-inline:24px}h1,h2{font-weight:700;letter-spacing:-.03em;line-height:1.1}
+.top{display:flex;justify-content:space-between;align-items:center;padding-block:18px;font-weight:700;font-size:20px}
+.lau{position:relative;height:min(74vh,660px);overflow:hidden}.lau img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.lau .ban{filter:sepia(.75) brightness(.55) contrast(.85) blur(1.5px);clip-path:inset(0 0 0 var(--x,35%))}
+.lau .vach{position:absolute;top:0;bottom:0;left:var(--x,35%);width:26px;margin-left:-13px;background:#FF5436;border-radius:8px}
+.lau input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0;touch-action:pan-y}.lau:focus-within{outline:4px solid #FF5436;outline-offset:3px}
+.dau{display:grid;grid-template-columns:7fr 4fr;gap:40px;align-items:end;padding-block:34px 72px}h1{font-size:clamp(38px,5.6vw,72px)}h2{font-size:clamp(32px,4.2vw,52px)}
+.btn{display:inline-block;background:#FF5436;color:#2B0700;border:0;border-radius:14px;padding:15px 26px;font-weight:700;text-decoration:none;margin-top:16px}.btn:hover{background:#FF7F68}
+.gio{background:#CBEAFF;padding-block:80px}.gio .g{display:grid;grid-template-columns:1fr 1fr;gap:56px;margin-top:28px}.nut{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0 26px}.nut button{border:0;background:#fff;border-radius:14px;padding:13px 20px;font-weight:700}.nut button[aria-pressed=true]{background:#0B2E4F;color:#fff}
+.so{font-size:clamp(50px,7vw,88px);font-weight:700;letter-spacing:-.05em;line-height:1.1}
+.viec{display:grid;grid-template-columns:5fr 6fr;gap:56px;align-items:center;padding-block:84px}.viec img{border-radius:28px}.viec ul{columns:2;margin-top:22px}.viec li{padding:7px 0;break-inside:avoid}
+.dat{background:#0B2E4F;color:#fff}.dat .w{display:grid;grid-template-columns:1fr 1fr;gap:56px;padding-block:80px}form{display:grid;gap:14px}label{display:grid;gap:6px;font-weight:700}.dat input{border:0;border-radius:14px;padding:14px;color:#0B2E4F;background:#fff;width:100%}
+:focus-visible{outline:3px solid #FF5436;outline-offset:3px}
+@media(max-width:760px){.dau,.gio .g,.viec,.dat .w{grid-template-columns:1fr;gap:28px}.lau{height:54vh}.dau{padding-bottom:52px}.gio,.viec,.dat .w{padding-block:56px}}
+</style></head><body>
+<div class="tm"><span>Trang mẫu của AZ App Studio. Tên, giá và số điện thoại chỉ là ví dụ.</span><a href="https://zalo.me/0941228567" target="_blank" rel="noopener">Dùng mẫu này</a></div>
+<div class="w top"><span>Nhà Sạch Tinh</span><span>0900 000 000</span></div>
+<main><section><div class="lau" id="lau"><img src="1.jpg" alt="Phòng khách sạch sáng, sàn gạch bóng"><img class="ban" src="1.jpg" alt=""><div class="vach"></div><input type="range" min="2" max="98" value="35" id="keo" aria-label="Kéo để lau sạch căn phòng"></div><div class="w dau"><h1>Kéo khăn đi, nhà sạch liền</h1><div><p>Dọn nhà theo giờ, có mang theo dụng cụ. Đặt buổi sáng, chiều có người tới.</p><a class="btn" href="#dat">Đặt lịch dọn</a></div></div></section>
+<section class="gio"><div class="w"><h2>Nhà bạn cần mấy giờ?</h2><div class="g"><div><b>Loại nhà</b><div class="nut" id="nha"></div><b>Kiểu dọn</b><div class="nut" id="kieu"></div></div><div aria-live="polite"><div class="so" id="so"></div><p id="ct" style="font-size:20px"></p><p style="margin-top:12px">Dọn xong sớm thì chỉ tính số giờ đã làm.</p></div></div></div></section>
+<section class="w viec"><img src="2.jpg" alt="Tay đeo găng lau mặt bếp bằng khăn đỏ cam"><div><h2>Một buổi dọn gồm</h2><ul><li>Quét và lau sàn</li><li>Lau bụi bàn, kệ, tủ</li><li>Chà nhà vệ sinh</li><li>Lau bếp và bồn rửa</li><li>Đổ rác</li><li>Gấp chăn màn</li></ul><p style="margin-top:20px">Giặt sofa, rèm và lau kính ngoài được báo giá riêng.</p></div></section>
+<section class="dat" id="dat"><div class="w"><div><h2>Đặt lịch dọn</h2><p id="tom" style="margin-top:16px;font-size:20px"></p></div><form><label>Họ tên<input required autocomplete="name"></label><label>Số điện thoại<input type="tel" required autocomplete="tel"></label><label>Địa chỉ<input required autocomplete="street-address"></label><label>Ngày dọn<input type="date"></label><button class="btn">Đặt lịch dọn</button><p role="status"></p></form></div></section></main>
+<script>
+const $=i=>document.getElementById(i),vnd=n=>Math.round(n).toLocaleString('vi-VN')+'đ';
+const N=[['Phòng trọ, studio',2],['Căn hộ 2 phòng',3],['Nhà phố',5]],K=[['Dọn định kỳ',1,7e4],['Tổng vệ sinh',2,9e4]];let a=1,b=0;
+function nut(id,ds,f){ds.forEach((x,i)=>{const e=document.createElement('button');e.type='button';e.textContent=x[0];e.onclick=()=>{f(i);ve()};$(id).append(e)})}
+function ve(){[['nha',a],['kieu',b]].forEach(([id,v])=>[...$(id).children].forEach((e,i)=>e.setAttribute('aria-pressed',i===v)));const h=N[a][1]*K[b][1],t=vnd(h*K[b][2]);$('so').textContent=h+' giờ';$('ct').textContent=`Khoảng ${t}, tính ${vnd(K[b][2])} mỗi giờ.`;$('tom').textContent=`${N[a][0]}, ${K[b][0].toLowerCase()}, khoảng ${h} giờ, ${t}.`}
+nut('nha',N,i=>a=i);nut('kieu',K,i=>b=i);ve();$('keo').oninput=e=>$('lau').style.setProperty('--x',e.target.value+'%');
+</script>
+<script src="../chung.js"></script></body></html>

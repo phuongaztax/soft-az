@@ -9,7 +9,15 @@ const MAU_LP = [
   { id: 'nha-khoa', name: 'Nha khoa', desc: 'Khách chọn triệu chứng và xem nên làm gì. Hợp với phòng khám.', url: 'https://az-landing-mau.vercel.app/nha-khoa/', img: 'assets/img/mau/nha-khoa.jpg' },
   { id: 'ca-phe', name: 'Quán cà phê', desc: 'Thực đơn theo nhóm món và giữ chỗ. Hợp với quán ăn, quán nước.', url: 'https://az-landing-mau.vercel.app/ca-phe/', img: 'assets/img/mau/ca-phe.jpg' },
   { id: 'dien-lanh', name: 'Sửa máy lạnh', desc: 'Tra lỗi nhanh, bảng giá và hẹn thợ. Hợp với dịch vụ sửa chữa tại nhà.', url: 'https://az-landing-mau.vercel.app/dien-lanh/', img: 'assets/img/mau/dien-lanh.jpg' },
-  { id: 'lop-ve', name: 'Lớp học thiếu nhi', desc: 'Chọn tuổi của bé để xem lớp, lịch và học phí. Hợp với trung tâm, lớp năng khiếu.', url: 'https://az-landing-mau.vercel.app/lop-ve/', img: 'assets/img/mau/lop-ve.jpg' }
+  { id: 'lop-ve', name: 'Lớp học thiếu nhi', desc: 'Chọn tuổi của bé để xem lớp, lịch và học phí. Hợp với trung tâm, lớp năng khiếu.', url: 'https://az-landing-mau.vercel.app/lop-ve/', img: 'assets/img/mau/lop-ve.jpg' },
+  { id: 'bat-dong-san', name: 'Bất động sản', desc: 'Thông tin căn nhà và công cụ tính tiền trả góp. Hợp với bán nhà, căn hộ, đất nền.', url: 'https://az-landing-mau.vercel.app/bat-dong-san/', img: 'assets/img/mau/bat-dong-san.jpg' },
+  { id: 'giao-duc', name: 'Trung tâm đào tạo', desc: 'Bài thử 3 câu để xếp lớp, lịch khai giảng. Hợp với trung tâm ngoại ngữ, dạy nghề.', url: 'https://az-landing-mau.vercel.app/giao-duc/', img: 'assets/img/mau/giao-duc.jpg' },
+  { id: 'quang-cao', name: 'Dịch vụ quảng cáo', desc: 'Khách nhập ngân sách, xem ước tính số khách. Hợp với agency, marketing.', url: 'https://az-landing-mau.vercel.app/quang-cao/', img: 'assets/img/mau/quang-cao.jpg' },
+  { id: 'ban-san-pham', name: 'Bán sản phẩm', desc: 'Chọn loại, số lượng và tự tính tiền. Hợp với đặc sản, mỹ phẩm, đồ thủ công.', url: 'https://az-landing-mau.vercel.app/ban-san-pham/', img: 'assets/img/mau/ban-san-pham.jpg' },
+  { id: 'don-nha', name: 'Dọn dẹp nhà cửa', desc: 'Kéo để lau sạch căn phòng, ước tính số giờ và giá. Hợp với giúp việc, vệ sinh.', url: 'https://az-landing-mau.vercel.app/don-nha/', img: 'assets/img/mau/don-nha.jpg' },
+  { id: 'van-chuyen', name: 'Vận chuyển', desc: 'Chọn loại nhà, xem xe và giá. Hợp với chuyển nhà, chở hàng.', url: 'https://az-landing-mau.vercel.app/van-chuyen/', img: 'assets/img/mau/van-chuyen.jpg' },
+  { id: 'the-thao', name: 'Sân thể thao', desc: 'Bảng giờ trống, chọn giờ và tính tiền. Hợp với sân bóng, phòng tập, câu lạc bộ.', url: 'https://az-landing-mau.vercel.app/the-thao/', img: 'assets/img/mau/the-thao.jpg' },
+  { id: 'me-be', name: 'Chăm sóc mẹ và bé', desc: 'Kéo theo tuần tuổi để xem được giúp gì. Hợp với dịch vụ sau sinh, giữ trẻ.', url: 'https://az-landing-mau.vercel.app/me-be/', img: 'assets/img/mau/me-be.jpg' }
 ];
 
 class Component extends DCLogic {
@@ -164,7 +172,8 @@ class Component extends DCLogic {
       nextArt: () => this.setState({ read: (st.read + 1) % Math.max(1, reads.length) })
     };
     return {
-      mauLP: MAU_LP.map((m) => ({ ...m, chon: () => this.chonMau(m) })),
+      mauLP: (st.mauHet ? MAU_LP : MAU_LP.slice(0, 6)).map((m) => ({ ...m, chon: () => this.chonMau(m) })),
+      conMau: !st.mauHet && MAU_LP.length > 6, nutMau: 'Xem thêm ' + (MAU_LP.length - 6) + ' mẫu', hienMau: () => this.setState({ mauHet: true }),
       guiYeuCau: (e) => this.guiYeuCau(e),
       dangGui: st.form === 'sending', nutGui: st.form === 'sending' ? 'Đang gửi…' : 'Gửi yêu cầu – nhận tư vấn',
       formMsg: { zalo: 'Đã chép nội dung. Bạn dán vào khung chat Zalo rồi bấm gửi để hoàn tất.', 'zalo-tay': 'Bạn chép nội dung dưới đây, dán vào khung chat Zalo rồi bấm gửi để hoàn tất.', sent: 'Đã nhận yêu cầu. Chúng tôi sẽ liên hệ với bạn sớm.', error: 'Chưa gửi được. Bạn chép nội dung dưới đây và gửi qua Zalo giúp chúng tôi.' }[st.form] || '',

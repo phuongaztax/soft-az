@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Sân cầu lông Nhịp Đôi (trang mẫu)</title>
+<meta name="description" content="Mẫu landing page cho sân thể thao, phòng tập, câu lạc bộ.">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;1,700;1,800&family=Barlow:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../chung.css">
+<style>
+body{font:18px/1.6 Barlow,sans-serif;color:#04301D;background:#fff}
+h1,h2{font-family:'Barlow Condensed',sans-serif;font-style:italic;font-weight:800;line-height:1.02;letter-spacing:-.01em}
+.w{max-width:1180px;margin:auto;padding-inline:24px}
+.hero{position:relative;min-height:min(88vh,760px);display:flex;flex-direction:column;justify-content:space-between;color:#fff;background:linear-gradient(#04301dcc,#04301d22 45%,#04301dd9),url(1.jpg) center/cover}
+.hero .w{width:100%;margin-block:0;padding-block:22px 40px}.top{display:flex;justify-content:space-between;font-weight:600}h1{font-size:clamp(60px,11vw,156px)}.hero p{font-size:20px;max-width:44ch;margin:12px 0 20px}
+.btn{display:inline-block;background:#fff;color:#04301D;border:0;padding:15px 30px;font-weight:600;text-decoration:none;transform:skewX(-8deg)}.btn:hover{background:#FFE14A}
+h2{font-size:clamp(44px,6.4vw,84px)}
+.dat{background:#0F7A4F;color:#fff;padding-block:80px}.ngay{display:flex;gap:8px;overflow-x:auto;margin:24px 0;padding:4px}.ngay button{flex:0 0 auto;border:2px solid #fff;background:none;color:#fff;padding:10px 18px;font-weight:600}.ngay button[aria-pressed=true]{background:#fff;color:#04301D}
+.san{display:grid;grid-template-columns:repeat(8,1fr);border:4px solid #fff}.san button{border:2px solid #fff;background:none;color:#fff;padding:20px 4px;font:600 24px/1.2 'Barlow Condensed'}.san small{display:block;font:400 15px Barlow}.san button:hover:not(:disabled){background:#0B5E3C}.san button[aria-pressed=true]{background:#FFE14A;color:#04301D}.san button:disabled{background:#0A4E33;color:#9FC7B4;cursor:not-allowed;text-decoration:line-through}
+.day{display:grid;grid-template-columns:6fr 5fr;gap:56px;align-items:center;padding-block:84px}.day table{width:100%;border-collapse:collapse;margin-top:20px}.day td{padding:14px 0;border-bottom:2px solid #0F7A4F}.day td:last-child{text-align:right;font-weight:600}
+.giu{background:#E6F4EC}.giu .w{display:grid;grid-template-columns:1fr 1fr;gap:56px;padding-block:80px}form{display:grid;gap:14px}label{display:grid;gap:6px;font-weight:600}input{border:2px solid #0F7A4F;padding:13px;background:#fff;width:100%}form .btn{background:#0F7A4F;color:#fff}form .btn:hover{background:#04301D}
+:focus-visible{outline:4px solid #FFE14A;outline-offset:2px}.giu :focus-visible{outline-color:#04301D}
+@media(max-width:760px){.san{grid-template-columns:repeat(4,1fr)}.day,.giu .w{grid-template-columns:1fr;gap:28px}.dat,.day,.giu .w{padding-block:56px}}
+</style></head><body>
+<div class="tm"><span>Trang mẫu của AZ App Studio. Tên, giá và số điện thoại chỉ là ví dụ.</span><a href="https://zalo.me/0941228567" target="_blank" rel="noopener">Dùng mẫu này</a></div>
+<main><section class="hero"><div class="w top"><span>Sân cầu lông Nhịp Đôi</span><span>0900 000 000</span></div><div class="w"><h1>Thiếu một người? Cứ tới</h1><p>6 sân thảm, đèn không chói mắt. Đặt theo giờ, có nhóm ghép cho người đi một mình.</p><a class="btn" href="#dat">Xem giờ trống</a></div></section>
+<section class="dat" id="dat"><div class="w"><h2>Chọn giờ ra sân</h2><div class="ngay" id="ngay"></div><div class="san" id="san"></div><p id="kq" aria-live="polite" style="margin-top:22px;font-size:20px"></p><p>Giờ trống ở đây là dữ liệu ví dụ.</p></div></section>
+<section class="w day"><img src="2.jpg" alt="Cánh tay người chơi vung vợt đánh cầu"><div><h2>Mới chơi thì học ở đây</h2><table><tr><td>Lớp nhập môn, 8 buổi</td><td>1.200.000đ</td></tr><tr><td>Kèm riêng, mỗi giờ</td><td>300.000đ</td></tr><tr><td>Nhóm ghép tối thứ 6</td><td>60.000đ mỗi người</td></tr><tr><td>Thuê vợt</td><td>20.000đ</td></tr></table></div></section>
+<section class="giu"><div class="w"><div><h2>Giữ sân</h2><p id="tom" style="margin-top:12px;font-size:20px"></p><p>88 Đường Mẫu, Tân Bình, TP.HCM</p></div><form><label>Họ tên<input required autocomplete="name"></label><label>Số điện thoại<input type="tel" required autocomplete="tel"></label><button class="btn">Giữ sân</button><p role="status"></p></form></div></section></main>
+<script>
+const $=i=>document.getElementById(i),vnd=n=>Math.round(n).toLocaleString('vi-VN')+'đ';
+const T=['Thứ 2','Thứ 3','Thứ 4','Thứ 5','Thứ 6','Thứ 7','Chủ nhật'];let d=4,g=[];
+function gia(h){return d>4||h>=17?12e4:7e4}
+function tong(){g.sort((a,b)=>a-b);const s=g.length?`${T[d]}, ${g.map(h=>h+':00').join(', ')}. ${g.length} giờ, ${vnd(g.reduce((t,h)=>t+gia(h),0))}.`:'Chưa chọn giờ nào. Bấm vào ô còn trống ở trên.';$('kq').textContent=$('tom').textContent=s}
+function ve(){[...$('ngay').children].forEach((b,i)=>b.setAttribute('aria-pressed',i===d));$('san').innerHTML='';for(let h=6;h<22;h++){const b=document.createElement('button');b.type='button';b.innerHTML=`${h}:00<small>${gia(h)/1e3}k</small>`;b.disabled=(h*7+d*5)%4===0;b.setAttribute('aria-pressed',g.includes(h));b.onclick=()=>{g=g.includes(h)?g.filter(x=>x!==h):[...g,h];b.setAttribute('aria-pressed',g.includes(h));tong()};$('san').append(b)}tong()}
+T.forEach((t,i)=>{const b=document.createElement('button');b.type='button';b.textContent=t;b.onclick=()=>{d=i;g=[];ve()};$('ngay').append(b)});ve();
+</script>
+<script src="../chung.js"></script></body></html>

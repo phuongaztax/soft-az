@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Chuyển nhà Thẳng Đường (trang mẫu)</title>
+<meta name="description" content="Mẫu landing page cho dịch vụ vận chuyển, chuyển nhà.">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@500;700;800&family=Saira:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../chung.css">
+<style>
+body{font:18px/1.6 Saira,sans-serif;color:#22272B;background:#fff}
+h1,h2,.to{font-family:'Saira Condensed',sans-serif;font-weight:800;line-height:1.04}
+.w{max-width:1180px;margin:auto;padding-inline:24px}
+.hero{background:#2E3338;color:#fff}.hero .w{padding-block:22px 40px}.top{display:flex;justify-content:space-between;font-weight:600}h1{font-size:clamp(54px,9.6vw,132px);margin-top:40px;max-width:11ch}
+.hero .p{display:flex;flex-wrap:wrap;gap:24px 48px;align-items:center;justify-content:space-between;margin-top:24px}.hero .p p{max-width:48ch}
+.duong{height:14px;background:repeating-linear-gradient(90deg,#FFC400 0 70px,transparent 70px 120px)}.hero img{width:100%;height:min(60vh,540px);object-fit:cover}
+.btn{display:inline-block;background:#FFC400;color:#22272B;border:0;border-radius:4px;padding:16px 28px;font-weight:600;text-decoration:none}.btn:hover{background:#FFDC66}
+h2{font-size:clamp(40px,5.6vw,72px)}.xe{padding-block:84px}.tab{display:grid;grid-template-columns:repeat(3,1fr);margin-top:28px;border:3px solid #22272B}.tab button{border:0;border-right:3px solid #22272B;background:#fff;padding:18px;font-weight:600;font-size:19px}.tab button:last-child{border:0}.tab button[aria-pressed=true]{background:#FFC400}
+.kq{display:grid;grid-template-columns:3fr 2fr;gap:40px;background:#ECEEF0;padding:36px}.to{font-size:clamp(46px,6vw,80px)}.kq dl{display:grid;grid-template-columns:auto 1fr;gap:10px 24px}.kq dt{font-weight:600}
+.buoc{background:#FFC400}.buoc .w{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center;padding-block:80px}.buoc ol{margin:20px 0 0;padding-left:26px}.buoc li{padding:8px 0}.buoc li::marker{font-weight:600}
+.dat{display:grid;grid-template-columns:1fr 1fr;gap:56px;padding-block:84px}form{display:grid;gap:14px}label{display:grid;gap:6px;font-weight:600}input{border:2px solid #22272B;border-radius:4px;padding:13px;background:#fff;width:100%}
+:focus-visible{outline:4px solid #0A6CFF;outline-offset:2px}
+.top span:last-child{white-space:nowrap}@media(max-width:760px){.top{font-size:16px;gap:16px}.kq,.buoc .w,.dat{grid-template-columns:1fr;gap:28px}.xe,.buoc .w,.dat{padding-block:56px}.tab button{padding:14px 6px;font-size:16px}.kq{padding:24px}}
+</style></head><body>
+<div class="tm"><span>Trang mẫu của AZ App Studio. Tên, giá và số điện thoại chỉ là ví dụ.</span><a href="https://zalo.me/0941228567" target="_blank" rel="noopener">Dùng mẫu này</a></div>
+<main><section class="hero"><div class="w"><div class="top"><span>Chuyển nhà Thẳng Đường</span><span>0900 000 000</span></div><h1>Bạn chỉ cần cầm chìa khóa</h1><div class="p"><p>Đóng gói, khiêng, chở và kê lại đồ ở nhà mới. Chốt giá trước ngày chuyển.</p><a class="btn" href="#xe">Chọn xe, xem giá</a></div></div><img src="1.jpg" alt="Xe tải thùng trắng chất gọn thùng carton và sofa bọc chăn"><div class="duong"></div></section>
+<section class="w xe" id="xe"><h2>Bạn chuyển từ đâu?</h2><div class="tab" id="tab"></div><div class="kq" aria-live="polite"><div><div class="to" id="gia"></div><p id="mo"></p></div><dl><dt>Xe</dt><dd id="x1"></dd><dt>Người khiêng</dt><dd id="x2"></dd><dt>Thời gian</dt><dd id="x3"></dd></dl></div><p style="margin-top:18px">Giá cho quãng đường dưới 10 km. Lầu cao không thang máy và đồ quá khổ được báo thêm trước khi chuyển.</p></section>
+<section class="buoc"><div class="w"><div><h2>Ngày chuyển diễn ra thế nào</h2><ol><li>Chụp ảnh đồ đạc, ghi danh sách cùng bạn.</li><li>Bọc chăn đồ gỗ, quấn chống sốc đồ dễ vỡ.</li><li>Dán nhãn từng thùng theo phòng.</li><li>Kê lại đồ, bạn kiểm theo danh sách rồi mới trả tiền.</li></ol></div><img src="2.jpg" alt="Tay đeo găng dán thùng carton"></div></section>
+<section class="w dat" id="dat"><div><h2>Đặt ngày chuyển</h2><p id="tom" style="margin-top:14px"></p></div><form><label>Họ tên<input required autocomplete="name"></label><label>Số điện thoại<input type="tel" required autocomplete="tel"></label><label>Chuyển từ<input required placeholder="Quận, đường"></label><label>Chuyển đến<input required placeholder="Quận, đường"></label><label>Ngày chuyển<input type="date"></label><button class="btn">Đặt ngày chuyển</button><p role="status"></p></form></section></main>
+<script>
+const $=i=>document.getElementById(i),vnd=n=>Math.round(n).toLocaleString('vi-VN')+'đ';
+const X=[['Phòng trọ','từ 700.000đ','Vừa giường, tủ vải, xe máy và khoảng 10 thùng đồ.','Tải 750 kg','2 người','2 đến 3 giờ'],['Căn hộ','từ 1.800.000đ','Vừa đồ của căn hộ 2 phòng ngủ, kể cả tủ lạnh và máy giặt.','Tải 1,5 tấn','3 người','4 đến 5 giờ'],['Nhà phố','từ 3.500.000đ','Vừa đồ nhà 3 tầng. Có người đến khảo sát trước.','Tải 2,5 tấn','5 người','Trọn một ngày']];
+function chon(i){[...$('tab').children].forEach((b,k)=>b.setAttribute('aria-pressed',k===i));$('gia').textContent=X[i][1];$('mo').textContent=X[i][2];for(let k=1;k<4;k++)$('x'+k).textContent=X[i][k+2];$('tom').textContent=`${X[i][0]}, xe ${X[i][3].toLowerCase()}, ${X[i][4]}, giá ${X[i][1]}.`}
+X.forEach((x,i)=>{const b=document.createElement('button');b.type='button';b.textContent=x[0];b.onclick=()=>chon(i);$('tab').append(b)});chon(1);
+</script>
+<script src="../chung.js"></script></body></html>
