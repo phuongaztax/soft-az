@@ -13,6 +13,7 @@ Trang tĩnh một trang giới thiệu dịch vụ làm web app, kèm mục Ki�
 | Dự án (`projects`), hỏi đáp (`faqData`), dịch vụ (`services`), xử lý form (`guiYeuCau`) | `js/app.js` |
 | Danh sách mẫu landing page (`MAU_LP`) | `js/app.js` |
 | Trang mẫu landing page | `mau/<id>/index.html`, dùng chung `mau/chung.css`, `mau/chung.js` |
+| Web app dùng thử (`DEMO_APP`) | danh sách ở `js/app.js`, mã nguồn `demo/<id>/app.js`, dùng chung `demo/chung.js`, `demo/chung.css` |
 | Bài học | `js/app.js`, dùng skill `them-bai-hoc` |
 | Số Zalo, nơi nhận form | `js/config.js` |
 | Lưu form vào Google Sheet | `tools/google-sheet-form.gs` |
@@ -35,3 +36,4 @@ Giao diện nằm trong `<template id="tpl">`, giá trị lấy từ `renderVals
 - Trang trong `mau/` dùng tên, giá, số điện thoại ví dụ, có `noindex` và thanh "Trang mẫu". Không thêm đánh giá khách hàng hay số liệu bịa. Mỗi mẫu có phong cách riêng, không dùng chung màu và phông.
 - Thư mục `mau/` được đăng riêng lên Vercel (dự án `az-landing-mau`). Sửa mẫu xong phải đăng lại: `cd mau && vercel deploy --prod`. Thêm mẫu thì thêm vào `MAU_LP` kèm ảnh chụp 800x600.
 - Ảnh trang mẫu do Codex tạo (`1.jpg`, `2.jpg`… trong từng thư mục).
+- `demo/` đăng riêng lên Vercel (dự án `az-webapp-demo`): `cd demo && vercel deploy --prod`. Là bản rút gọn viết mới, chỉ dùng localStorage và dữ liệu giả. Không chép mã hay dữ liệu từ phần mềm thật (Payroll, CoffeePOS…) vào đây.

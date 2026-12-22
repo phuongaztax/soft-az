@@ -60,6 +60,7 @@ input,textarea{font:inherit}
 </a>
 <nav style="display: flex; flex-wrap: wrap; gap: 28px; font-size: 15px; font-weight: 500">
 <a href="#landing-page" style="color: #C9CBC4; text-decoration: none">Landing page</a>
+<a href="#web-app" style="color: #C9CBC4; text-decoration: none">Web app</a>
 <a href="#du-an" style="color: #C9CBC4; text-decoration: none">Dự án</a>
 <a href="#dich-vu" style="color: #C9CBC4; text-decoration: none">Dịch vụ</a>
 <a href="#quy-trinh" style="color: #C9CBC4; text-decoration: none">Quy trình</a>
@@ -146,6 +147,26 @@ input,textarea{font:inherit}
 </sc-for>
 </div>
 <sc-if value="{{conMau}}"><button type="button" onClick="{{hienMau}}" style="font: inherit; font-size: 17px; font-weight: 700; min-height: 52px; padding: 12px 28px; margin-top: 36px; border-radius: 14px; border: 1px solid #C6F432; background: transparent; color: #C6F432; cursor: pointer">{{nutMau}}</button></sc-if>
+</section>
+
+<!-- Web app -->
+<section id="web-app" style="max-width: 1240px; margin: 0 auto; padding: 90px 24px 40px">
+<div style="max-width: 720px; margin-bottom: 36px">
+<h2 style="margin: 0 0 12px; font-size: 48px; line-height: 1.1; font-weight: 900; letter-spacing: -1.2px">Web app: dùng thử ngay, không cần đăng ký</h2>
+<p style="margin: 0; font-size: 18px; color: #B4B7AF; line-height: 1.6">Mở lên là dùng được với dữ liệu ví dụ. Thấy hợp, chúng tôi làm bản riêng theo quy trình của bạn, có đăng nhập và lưu dữ liệu chung cho cả nhóm.</p>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(min(340px, 100%), 1fr)); gap: 36px 24px">
+<sc-for list="{{demoApp}}" as="m">
+<article style="display: flex; flex-direction: column; gap: 14px">
+<a href="{{m.url}}" target="_blank" rel="noopener" aria-label="Dùng thử {{m.name}}" style="display: block; border-radius: 14px; overflow: hidden; border: 1px solid #2A2F3A"><img src="{{m.img}}" alt="Ảnh chụp mẫu {{m.name}}" loading="lazy" width="800" height="600" style="width: 100%; height: auto; display: block"></a>
+<div><h3 style="margin: 0; font-size: 22px; font-weight: 800">{{m.name}}</h3><p style="margin: 4px 0 0; font-size: 15px; line-height: 1.6; color: #B4B7AF">{{m.desc}}</p></div>
+<div style="display: flex; flex-wrap: wrap; gap: 10px; margin-top: auto">
+<button type="button" onClick="{{m.chon}}" aria-label="Làm bản tương tự {{m.name}}" style="font: inherit; font-size: 15px; font-weight: 700; min-height: 44px; padding: 10px 18px; border-radius: 12px; border: 0; background: #C6F432; color: #0B0D12; cursor: pointer">Làm bản tương tự</button>
+<a href="{{m.url}}" target="_blank" rel="noopener" style="display: inline-flex; align-items: center; min-height: 44px; box-sizing: border-box; padding: 10px 18px; border-radius: 12px; border: 1px solid #3A3F4A; color: #F2F3EE; text-decoration: none; font-weight: 700; font-size: 15px">Dùng thử</a>
+</div>
+</article>
+</sc-for>
+</div>
 </section>
 
 <!-- Projects -->

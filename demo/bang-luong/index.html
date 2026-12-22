@@ -1,0 +1,11 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex">
+<title>Bảng lương (bản dùng thử)</title><link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../chung.css"><style>
+:root{--chu:#14264A;--nen:#EEF2F8;--the:#fff;--vien:#CBD5E6;--dau:#163A78;--dauchu:#fff;--chinh:#E8650A;--chinhchu:#1E0C00;--vach:#E8650A}
+body{font-family:'IBM Plex Sans',sans-serif;font-size:16px}thead th{background:#DFE8F5}tbody th{font-weight:600;position:sticky;left:0;background:#fff;border-right:1px solid var(--vien);font-size:16px}tbody th small{display:block;font-weight:400}
+th,td{padding-inline:8px}td .o{width:112px;text-align:right}td .o.n{width:52px}.thuc{font-weight:700;color:#0B5B34}tfoot td,tfoot th{background:#F6F9FD;font-weight:700}tfoot th{position:sticky;left:0;font-size:16px}
+.phieu{background:#fff;border:1px solid var(--vien);border-radius:10px;padding:32px;max-width:640px}.phieu dl{display:grid;grid-template-columns:1fr auto;margin-top:20px}.phieu dt,.phieu dd{padding:9px 0;border-bottom:1px solid #E3E9F3}.phieu .cuoi{font-size:22px;font-weight:700;border:0;padding-top:16px}.ghi{margin-top:14px;font-size:15px;max-width:90ch}
+@media(max-width:760px){tbody th,tfoot th{max-width:132px;white-space:normal}.phieu{padding:20px}}
+</style></head><body><main></main><dialog id="them"><form method="dialog"><h2>Thêm nhân viên</h2><label>Họ tên<input class="o" name="ten" required maxlength="60"></label><label>Vị trí<input class="o" name="vt" maxlength="60"></label><label>Lương tháng<input class="o" name="luong" type="number" min="1000000" max="500000000" step="100000" value="8000000" required></label><label>Số người phụ thuộc<input class="o" name="pt" type="number" min="0" max="10" value="0" required></label><div class="hang"><button class="nut">Thêm nhân viên</button><button class="nut phu" type="button" id="dong">Đóng</button></div></form></dialog><script src="../chung.js"></script><script src="app.js"></script></body></html>

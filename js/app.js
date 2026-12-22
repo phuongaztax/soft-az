@@ -20,6 +20,13 @@ const MAU_LP = [
   { id: 'me-be', name: 'Chăm sóc mẹ và bé', desc: 'Kéo theo tuần tuổi để xem được giúp gì. Hợp với dịch vụ sau sinh, giữ trẻ.', url: 'https://az-landing-mau.vercel.app/me-be/', img: 'assets/img/mau/me-be.jpg' }
 ];
 
+// Web app dùng thử, mã nguồn ở demo/<id>/, đăng riêng tại az-webapp-demo.vercel.app
+const DEMO_APP = [
+  { id: 'bang-luong', loai: 'web app', name: 'Bảng lương', desc: 'Nhập công, tăng ca, tạm ứng. Tự tính bảo hiểm, thuế TNCN và in phiếu lương.', url: 'https://az-webapp-demo.vercel.app/bang-luong/', img: 'assets/img/mau/app-bang-luong.jpg' },
+  { id: 'ban-hang', loai: 'web app', name: 'Bán hàng quán cà phê', desc: 'Lên đơn, thu tiền, chuyển sang quầy pha và xem doanh thu trong ngày.', url: 'https://az-webapp-demo.vercel.app/ban-hang/', img: 'assets/img/mau/app-ban-hang.jpg' },
+  { id: 'dat-san', loai: 'web app', name: 'Quản lý sân cầu lông', desc: 'Lịch 6 sân theo giờ, thu cọc, hủy lượt và doanh thu 7 ngày.', url: 'https://az-webapp-demo.vercel.app/dat-san/', img: 'assets/img/mau/app-dat-san.jpg' }
+];
+
 class Component extends DCLogic {
   constructor(props) { super(props); let done = {}; try { done = JSON.parse(window.localStorage.getItem('az_kt_done') || '{}') || {}; } catch (e) { done = {}; } this.state = { cat: 'all', open: 0, read: -1, les: 0, step: 'video', sl: 0, qi: 0, qpick: -1, score: 0, qdone: false, done, form: 'idle', formText: '' }; }
   // Form tư vấn: có formEndpoint thì gửi vào Google Sheet; không có (hoặc lỗi) thì chuyển sang Zalo.
@@ -46,8 +53,8 @@ class Component extends DCLogic {
   // Điền sẵn tên mẫu vào form; giữ nguyên phần khách đã tự viết
   chonMau(m) {
     const form = document.querySelector('#lien-he form'), o = form.elements.nhuCau;
-    const rieng = o.value.replace(/^Tôi muốn làm landing page theo mẫu "[^"]*"\.\n?/, '');
-    o.value = 'Tôi muốn làm landing page theo mẫu "' + m.name + '".' + (rieng ? '\n' + rieng : '');
+    const rieng = o.value.replace(/^Tôi muốn làm (?:landing page|web app) theo mẫu "[^"]*"\.\n?/, '');
+    o.value = 'Tôi muốn làm ' + (m.loai || 'landing page') + ' theo mẫu "' + m.name + '".' + (rieng ? '\n' + rieng : '');
     document.getElementById('lien-he').scrollIntoView();
     form.elements.ten.focus({ preventScroll: true });
   }
@@ -173,6 +180,7 @@ class Component extends DCLogic {
     };
     return {
       mauLP: (st.mauHet ? MAU_LP : MAU_LP.slice(0, 6)).map((m) => ({ ...m, chon: () => this.chonMau(m) })),
+      demoApp: DEMO_APP.map((m) => ({ ...m, chon: () => this.chonMau(m) })),
       conMau: !st.mauHet && MAU_LP.length > 6, nutMau: 'Xem thêm ' + (MAU_LP.length - 6) + ' mẫu', hienMau: () => this.setState({ mauHet: true }),
       guiYeuCau: (e) => this.guiYeuCau(e),
       dangGui: st.form === 'sending', nutGui: st.form === 'sending' ? 'Đang gửi…' : 'Gửi yêu cầu – nhận tư vấn',
@@ -190,7 +198,7 @@ class Component extends DCLogic {
       })),
       services: [
         { n: '01', title: 'Landing page', desc: 'Một trang giới thiệu dịch vụ, có form nhận khách, đẹp trên điện thoại. Chọn mẫu có sẵn rồi thay nội dung của bạn.', href: '#landing-page', link: 'Xem các mẫu' },
-        { n: '02', title: 'Web app quản lý nội bộ', desc: 'Thay các file Excel rời rạc bằng một phần mềm dùng chung, có phân quyền.' },
+        { n: '02', title: 'Web app quản lý nội bộ', desc: 'Thay các file Excel rời rạc bằng một phần mềm dùng chung, có phân quyền.', href: '#web-app', link: 'Dùng thử 3 web app' },
         { n: '03', title: 'Phần mềm kế toán – thuế', desc: 'Sổ sách theo TT99, TT58, TT200; bảng lương, quyết toán TNCN, thuế nhà thầu.' },
         { n: '04', title: 'Tự động hóa công việc', desc: 'Đọc hóa đơn, tổng hợp số liệu, tự sinh mẫu biểu và hợp đồng.' },
         { n: '05', title: 'Nâng cấp dự án có sẵn', desc: 'Sửa lỗi, thêm tính năng, làm mới giao diện cho web đang chạy.' },
