@@ -1,0 +1,15 @@
+# Trang tĩnh soft-az.online trên VPS, thư mục /opt/softaz.
+# Chỉ mở 127.0.0.1:8101, Caddy dùng chung (/opt/caddy) chuyển tên miền vào đây.
+name: softaz
+services:
+  web:
+    image: nginx:1.27-alpine
+    container_name: softaz-web
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:8101:80"
+    volumes:
+      # Gắn thư mục cha để đổi www/site sang bản mới mà không phải khởi động lại
+      - ./www:/www:ro
+      - ./nginx.conf:/etc/nginx/conf.d/default.conf:ro
+    mem_limit: 64m

@@ -36,7 +36,10 @@ assets/tai-lieu/    File PDF và PowerPoint cho người học tải về
 - `onClick="{{hamXuLy}}"` gắn sự kiện bấm.
 
 ## Đưa lên mạng
-Tải cả thư mục lên hosting tĩnh (hosting cPanel, Netlify, Vercel, GitHub Pages…). File chính là `index.html`.
+Trang chạy trên VPS, trong container nginx `softaz-web` (`/opt/softaz`), Caddy lo HTTPS.
+- Đăng bản mới: `sh deploy/dang.sh` (cần file `deploy/may-chu.local`, mẫu ghi ở đầu script).
+- Quay lại bản trước, chạy trên VPS: `cd /opt/softaz/www && mv site site.loi && mv site.cu site`.
+- Cấu hình máy chủ: `deploy/docker-compose.yml`, `deploy/nginx.conf`.
 
 ## Lưu ý
 - Form "Gửi yêu cầu tư vấn" chép sẵn nội dung và mở Zalo để khách dán gửi. Muốn tự lưu vào Google Sheet: làm theo `tools/google-sheet-form.gs` rồi điền `formEndpoint` trong `js/config.js`.

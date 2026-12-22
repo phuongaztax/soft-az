@@ -5,6 +5,7 @@ Trang tĩnh gồm trang chính giới thiệu dịch vụ (`index.html`) và tra
 ## Lệnh
 - Kiểm tra (chạy sau mỗi lần sửa): `node scripts/kiem-tra.js`
 - Xem thử: `python -m http.server 5500`, mở http://localhost:5500
+- Đăng lên VPS: `sh deploy/dang.sh`. Máy chủ dùng chung với dự án khác: không đụng container khác, sửa `/opt/caddy/Caddyfile` phải sao lưu, validate rồi mới reload.
 
 ## Muốn sửa gì thì mở file nào
 | Việc | File |

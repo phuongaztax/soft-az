@@ -5,3 +5,6 @@ node_modules/
 Thumbs.db
 .claude/settings.local.json
 .vercel
+
+# Địa chỉ máy chủ, khóa đăng nhập
+*.local
