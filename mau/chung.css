@@ -1,0 +1,7 @@
+/* Dùng chung cho các trang mẫu: nền tảng và thanh "Trang mẫu" */
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;line-height:1.6}img{display:block;max-width:100%}
+h1,h2,h3,p,ul,dl,dd,figure{margin:0;padding:0}ul{list-style:none}button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}
+h1,h2,h3{text-wrap:balance}section[id]{scroll-margin-top:24px}
+.tm{display:flex;flex-wrap:wrap;gap:6px 20px;align-items:center;justify-content:space-between;padding:8px 20px;background:#0B0D12;color:#F2F3EE;font:500 14px/1.5 system-ui,sans-serif}
+.tm a{color:#0B0D12;background:#C6F432;border-radius:8px;padding:8px 14px;font-weight:700;text-decoration:none}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}

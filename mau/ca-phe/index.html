@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Cà phê Hẻm Gạch Bông (trang mẫu)</title>
+<meta name="description" content="Mẫu landing page cho quán cà phê.">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wdth,wght@75..100,400..800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../chung.css">
+<style>
+body{font-family:'Bricolage Grotesque',sans-serif;color:#1D2F6F;background:#fff;font-size:18px}
+.tile{background-color:#FFF3CF;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96'%3E%3Cg fill='none' stroke='%231D2F6F' stroke-width='5'%3E%3Cpath d='M48 6 90 48 48 90 6 48z'/%3E%3C/g%3E%3Cg fill='%23B23A2A'%3E%3Cpath d='M48 20c9 12 9 16 0 28-9-12-9-16 0-28zM48 76c9-12 9-16 0-28-9 12-9 16 0 28zM20 48c12-9 16-9 28 0-12 9-16 9-28 0zM76 48c-12-9-16-9-28 0 12 9 16 9 28 0z'/%3E%3C/g%3E%3Cg fill='%231D2F6F'%3E%3Ccircle r='18'/%3E%3Ccircle cx='96' r='18'/%3E%3Ccircle cy='96' r='18'/%3E%3Ccircle cx='96' cy='96' r='18'/%3E%3C/g%3E%3C/svg%3E")}
+.hero{padding:56px 24px}.hero .in{max-width:1120px;margin:auto;display:grid;grid-template-columns:6fr 5fr;background:#fff}
+.hero .t{padding:48px;display:flex;flex-direction:column;justify-content:space-between;gap:40px}.hero img{width:100%;height:100%;object-fit:cover;min-height:520px}
+.ten{font-weight:700;font-size:20px}
+h1{font-size:clamp(46px,7.4vw,96px);line-height:.98;font-weight:800;font-stretch:75%;letter-spacing:-.02em;color:#B23A2A}
+h2{font-size:clamp(36px,5vw,64px);line-height:1.02;font-weight:800;font-stretch:75%;letter-spacing:-.01em}
+.btn{display:inline-block;background:#1D2F6F;color:#fff;border:0;padding:15px 24px;font-weight:700;text-decoration:none}.btn:hover{background:#B23A2A}
+.menu{max-width:1120px;margin:auto;padding:90px 24px}.menu .loc{display:flex;flex-wrap:wrap;gap:8px 28px;margin:24px 0 20px}
+.loc button{background:none;border:0;border-bottom:4px solid transparent;padding:8px 0;font-weight:600;font-size:20px}.loc button[aria-pressed=true]{border-color:#B23A2A}
+.menu li{display:grid;grid-template-columns:1fr auto;gap:0 24px;padding:16px 0;border-top:2px solid #1D2F6F}.menu li b{font-size:clamp(24px,3.4vw,38px);font-stretch:80%;line-height:1.15}.menu li span{grid-column:1;color:#4A5687}.menu li i{font-style:normal;font-weight:700;font-size:26px;grid-row:1;grid-column:2}
+.cd{background:#1D2F6F;color:#fff;display:grid;grid-template-columns:1fr 1fr}.cd img{width:100%;height:100%;object-fit:cover}.cd div{padding:72px clamp(24px,5vw,80px)}.cd p{margin-top:20px;max-width:46ch}
+.den{max-width:1120px;margin:auto;padding:90px 24px;display:grid;grid-template-columns:1fr 1fr;gap:56px}.den img{margin-top:28px}form{display:grid;gap:16px;align-content:start}label{display:grid;gap:4px;font-weight:600}input{border:2px solid #1D2F6F;padding:13px;width:100%;background:#fff}
+.day{height:96px}
+:focus-visible{outline:4px solid #F2B632;outline-offset:2px}
+@media(max-width:760px){.hero{padding:28px 16px}.hero .in,.cd,.den{grid-template-columns:1fr}.hero .t{padding:28px 24px}.hero img{min-height:0;aspect-ratio:1}}
+</style></head><body>
+<div class="tm"><span>Trang mẫu của AZ App Studio. Tên, giá và số điện thoại chỉ là ví dụ.</span><a href="https://zalo.me/0941228567" target="_blank" rel="noopener">Dùng mẫu này</a></div>
+<main><section class="hero tile"><div class="in"><div class="t"><div class="ten">Cà phê Hẻm Gạch Bông</div><h1>Rẽ vào hẻm, ngồi xuống, có cà phê</h1><div><p style="margin-bottom:22px">Cà phê phin pha từng ly, mở cửa từ 6 giờ sáng. Có chỗ ngồi trong nhà và ngoài hẻm.</p><a class="btn" href="#thuc-don">Xem thực đơn</a></div></div><img src="1.jpg" alt="Ly cà phê sữa đá và phin trên nền gạch bông"></div></section>
+<section class="menu" id="thuc-don"><h2>Hôm nay uống gì?</h2><div class="loc" id="loc"></div><ul id="mon" aria-live="polite"></ul></section>
+<section class="cd"><img src="2.jpg" alt="Tay rót sữa đặc vào ly cà phê"><div><h2>Một ly phin mất năm phút</h2><p>Quán không pha sẵn. Bột cà phê được ủ với chút nước nóng, rồi mới châm đầy phin và chờ nhỏ giọt.</p><p>Đang vội? Nhắn trước, tới nơi là có ly mang đi.</p></div></section>
+<section class="den" id="giu-cho"><div><h2>Đường vào quán</h2><p style="margin-top:18px">Hẻm 42 Đường Mẫu, Quận 3, TP.HCM<br>Mỗi ngày, 6:00 đến 22:00<br>0900 000 000</p><img src="3.jpg" alt="Mặt tiền quán nhỏ trong hẻm với ghế thấp và cây xanh"></div><form><h2 style="font-size:40px">Giữ chỗ cho nhóm</h2><label>Tên bạn<input required autocomplete="name"></label><label>Số điện thoại<input type="tel" required autocomplete="tel"></label><label>Số người<input type="number" min="1" max="30" value="4"></label><label>Giờ đến<input type="time" value="09:00"></label><button class="btn">Giữ chỗ</button><p role="status"></p></form></section><div class="day tile"></div></main>
+<script>
+const M={'Cà phê':[['Sữa đá','Phin đậm, sữa đặc','25.000đ'],['Bạc xỉu','Nhiều sữa, ít cà phê','28.000đ'],['Đen đá','Có đường hoặc không','22.000đ'],['Cà phê muối','Lớp kem mặn phủ trên','35.000đ']],'Trà và nước trái cây':[['Trà tắc','Tắc tươi, ít ngọt','20.000đ'],['Trà vải','Có trái vải','35.000đ'],['Chanh dây đá','Vị chua rõ','30.000đ']],'Ăn sáng':[['Bánh mì ốp la','Hai trứng, bánh giòn','35.000đ'],['Xôi mặn','Bán đến 9 giờ sáng','25.000đ'],['Bánh flan','Rưới cà phê','18.000đ']]};
+function mo(n){[...document.getElementById('loc').children].forEach(b=>b.setAttribute('aria-pressed',b.textContent===n));document.getElementById('mon').innerHTML=M[n].map(x=>`<li><b>${x[0]}</b><span>${x[1]}</span><i>${x[2]}</i></li>`).join('')}
+Object.keys(M).forEach(n=>{const b=document.createElement('button');b.type='button';b.textContent=n;b.onclick=()=>mo(n);document.getElementById('loc').append(b)});mo('Cà phê');
+</script>
+<script src="../chung.js"></script></body></html>

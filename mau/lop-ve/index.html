@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Lớp vẽ Cá Vàng (trang mẫu)</title>
+<meta name="description" content="Mẫu landing page cho lớp học thiếu nhi.">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../chung.css">
+<style>
+body{font-family:Nunito,sans-serif;color:#1B2A6B;background:#fff;font-size:18px;overflow-x:hidden}
+.w{max-width:1120px;margin:auto;padding:0 24px}h1,h2,h3,.logo{font-family:'Baloo 2',sans-serif}
+.top{display:flex;justify-content:space-between;align-items:center;padding-block:18px}.logo{font-size:28px;font-weight:800;color:#D92B2B}
+.hero{position:relative;text-align:center;padding-top:28px}
+h1{font-size:clamp(46px,8vw,104px);line-height:1;font-weight:800;letter-spacing:-.02em}
+.hero p{font-size:21px;margin:18px auto 26px;max-width:46ch}
+.mask{margin:44px auto 0;max-width:1240px}.mask img{width:100%;aspect-ratio:2/1;object-fit:cover;border-radius:46% 54% 38% 62%/58% 44% 56% 42%}
+.btn{display:inline-block;background:#D92B2B;color:#fff;border:0;border-radius:18px 22px 16px 24px;padding:14px 28px;font-weight:700;font-size:19px;text-decoration:none;white-space:nowrap}.btn:hover{background:#1B2A6B}
+h2{font-size:clamp(36px,5vw,60px);line-height:1.08;font-weight:800}
+.tuoi{padding-block:90px}.nut{display:flex;flex-wrap:wrap;gap:12px;margin:26px 0 36px}.nut button{width:64px;height:64px;border:3px solid #1B2A6B;background:#fff;font:800 26px 'Baloo 2';border-radius:48% 52% 45% 55%/52% 46% 54% 48%}.nut button[aria-pressed=true]{background:#FFC91F}
+.lop{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}.lop img{border-radius:42% 58% 55% 45%/48% 40% 60% 52%;aspect-ratio:1;object-fit:cover}.lop h3{font-size:36px;line-height:1.15;color:#D92B2B}.lop dl{display:grid;grid-template-columns:auto 1fr;gap:10px 24px;margin-top:20px}.lop dt{font-weight:700}
+.mang{background:#FFC91F;padding:84px 0}.mang .w{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}.mang img{border-radius:20px;transform:rotate(-2deg);border:10px solid #fff}.mang p{margin-top:16px}
+.thu{background:#2348C9;color:#fff;padding:84px 0}.thu .w{display:grid;grid-template-columns:1fr 1fr;gap:56px}form{display:grid;gap:14px}label{display:grid;gap:4px;font-weight:700}input{border:0;border-radius:14px;padding:14px;color:#1B2A6B;background:#fff;width:100%}.thu .btn{background:#FFC91F;color:#1B2A6B}
+:focus-visible{outline:4px solid #FF8A3D;outline-offset:3px}
+@media(max-width:760px){.top .btn{padding:10px 16px;font-size:16px}.logo{font-size:21px}.lop,.mang .w,.thu .w{grid-template-columns:1fr;gap:30px}.mask img{aspect-ratio:4/3}}
+</style></head><body>
+<div class="tm"><span>Trang mẫu của AZ App Studio. Tên, giá và số điện thoại chỉ là ví dụ.</span><a href="https://zalo.me/0941228567" target="_blank" rel="noopener">Dùng mẫu này</a></div>
+<div class="w top"><div class="logo">Lớp vẽ Cá Vàng</div><a class="btn" href="#hoc-thu">Đăng ký học thử</a></div>
+<main><section class="hero"><div class="w"><h1>Lem màu một chút cũng không sao</h1><p>Lớp màu nước cho bé 4 đến 12 tuổi. Mỗi lớp nhiều nhất 8 bé, màu và giấy có sẵn.</p><a class="btn" href="#hoc-thu">Đăng ký học thử</a></div><div class="mask"><img src="1.jpg" alt="Bàn vẽ màu nước với tranh con cá và chiếc thuyền"></div></section>
+<section class="tuoi w"><h2>Bé nhà mình mấy tuổi?</h2><div class="nut" id="nut"></div><div class="lop"><div aria-live="polite"><h3 id="t1"></h3><p id="t2" style="margin-top:12px"></p><dl><dt>Lịch học</dt><dd id="t3"></dd><dt>Mỗi buổi</dt><dd id="t4"></dd><dt>Học phí</dt><dd id="t5"></dd></dl></div><img src="3.jpg" alt="Cọ màu nước chạm giấy ướt, màu xanh loang vào vàng"></div></section>
+<section class="mang"><div class="w"><img src="2.jpg" alt="Tranh của học viên treo bằng kẹp gỗ"><div><h2>Bức nào cũng được treo lên tường</h2><p>Cuối mỗi buổi, bé tự chọn tranh để treo và kể cho cả lớp nghe mình đã vẽ gì. Cuối khóa bé mang hết tranh về nhà.</p></div></div></section>
+<section class="thu" id="hoc-thu"><div class="w"><div><h2>Học thử một buổi</h2><p style="margin-top:16px">Cho bé mặc áo cũ, còn lại lớp lo.<br>25 Đường Mẫu, TP. Thủ Đức<br>0900 000 000</p></div><form><label>Tên phụ huynh<input required autocomplete="name"></label><label>Số điện thoại<input type="tel" required autocomplete="tel"></label><label>Tuổi của bé<input type="number" id="tb" min="4" max="12" required></label><button class="btn">Đăng ký học thử</button><p role="status"></p></form></div></section></main>
+<script>
+const $=i=>document.getElementById(i),L=[[4,6,'Lớp Chấm Màu','Bé làm quen màu bằng ngón tay, bọt biển và cọ to.','Thứ 7, 9:00','60 phút','600.000đ mỗi tháng'],[7,9,'Lớp Loang Màu','Bé học pha màu, vẽ con vật và cảnh quanh nhà.','Thứ 7 và Chủ nhật, 15:00','90 phút','900.000đ mỗi tháng'],[10,12,'Lớp Kể Chuyện','Bé tự nghĩ câu chuyện và vẽ thành một cuốn sách nhỏ.','Chủ nhật, 9:00','120 phút','1.000.000đ mỗi tháng']];
+function tuoi(n){const l=L.find(x=>n>=x[0]&&n<=x[1]);[...$('nut').children].forEach(b=>b.setAttribute('aria-pressed',+b.textContent===n));for(let i=1;i<6;i++)$('t'+i).textContent=l[i+1];$('tb').value=n}
+for(let n=4;n<13;n++){const b=document.createElement('button');b.type='button';b.textContent=n;b.setAttribute('aria-label',n+' tuổi');b.onclick=()=>tuoi(n);$('nut').append(b)}tuoi(6);
+</script>
+<script src="../chung.js"></script></body></html>

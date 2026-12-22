@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Nha khoa Mầm (trang mẫu)</title>
+<meta name="description" content="Mẫu landing page cho phòng khám nha khoa.">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../chung.css">
+<style>
+body{font-family:Lexend,sans-serif;font-weight:300;color:#0F3B40;background:#fff}
+.w{max-width:1160px;margin:auto;padding:0 24px}
+header .w{display:flex;justify-content:space-between;align-items:center;padding-block:20px;gap:16px}
+.logo{font-size:22px;font-weight:600;color:#0B6468;display:flex;gap:10px;align-items:center}
+.btn{display:inline-block;background:#0B6468;color:#fff;border:0;border-radius:999px;padding:14px 26px;font-weight:500;text-decoration:none;white-space:nowrap}.btn:hover{background:#084B4F}
+.hero{position:relative}.hero img{width:100%;height:min(70vh,620px);object-fit:cover;}.hero{overflow-x:clip}.hero .t::before{content:'';position:absolute;right:100%;top:0;bottom:0;width:50vw;background:#fff}
+.hero .t{background:#fff;border-radius:0 120px 0 0;max-width:720px;margin-top:-190px;position:relative;padding:44px 60px 20px 0}
+h1{font-size:clamp(34px,5vw,58px);line-height:1.14;font-weight:500;letter-spacing:-.03em}
+.hero p{margin:20px 0 28px;font-size:18px;max-width:52ch}
+h2{font-size:clamp(28px,3.6vw,42px);font-weight:500;line-height:1.2;letter-spacing:-.025em}
+.tc{background:#DDF1EF;margin-top:80px;padding:80px 0}.tc .g{display:grid;grid-template-columns:1fr 1fr;gap:56px;margin-top:36px}
+.tc button{display:block;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid #9CCBC8;padding:18px 0;font-size:20px;font-weight:400}
+.tc button[aria-pressed=true]{font-weight:600;color:#B93A45}
+.kq{background:#fff;border-radius:32px 32px 32px 4px;padding:36px;align-self:start}.kq h3{font-size:24px;font-weight:600;margin-bottom:12px}.kq dt{font-weight:600;margin-top:18px}
+.gia{padding-block:90px;display:grid;grid-template-columns:5fr 7fr;gap:64px;align-items:center}.gia img{border-radius:120px 0 0 0;aspect-ratio:4/5;object-fit:cover}
+.gia li{display:flex;justify-content:space-between;gap:20px;padding:18px 0;border-bottom:1px solid #D5E5E4;font-size:18px}.gia b{font-weight:600;white-space:nowrap}.gia ul{margin:24px 0}
+.vk{display:grid;grid-template-columns:7fr 5fr;gap:56px;align-items:center;padding-bottom:90px}.vk img{border-radius:0 120px 0 0}.vk p{margin-top:16px;font-size:18px}
+.dl{background:#0B4B50;color:#fff;padding:80px 0}.dl .w{display:grid;grid-template-columns:1fr 1fr;gap:56px}.dl p{margin-top:16px}
+form{display:grid;gap:16px}label{display:grid;gap:6px;font-weight:400}input,select{border:0;border-radius:12px;padding:14px;background:#fff;color:#0F3B40;width:100%}
+.dl .btn{background:#FFB3A8;color:#4A1118;font-weight:600}
+:focus-visible{outline:3px solid #E8707A;outline-offset:3px}
+@media(max-width:760px){.tc .g,.gia,.vk,.dl .w{grid-template-columns:1fr;gap:32px}.hero img{height:46vh}header .btn{padding:12px 18px;font-size:15px}.logo{font-size:18px}.hero .t{margin-top:-60px;border-radius:0 60px 0 0;padding:30px 24px 0 0}.gia img{aspect-ratio:3/2}}
+</style></head><body>
+<div class="tm"><span>Trang mẫu của AZ App Studio. Tên, giá và số điện thoại chỉ là ví dụ.</span><a href="https://zalo.me/0941228567" target="_blank" rel="noopener">Dùng mẫu này</a></div>
+<header><div class="w"><div class="logo"><svg width="30" height="34" viewBox="0 0 30 34" fill="#0B6468" aria-hidden="true"><path d="M8 1c3 0 4 2 7 2s4-2 7-2c5 0 7 4 7 9 0 8-4 9-5 16-.6 4-1.500 7-4 7-3 0-2-11-5-11s-2 11-5 11c-2.500 0-3.400-3-4-7C5 19 1 18 1 10c0-5 2-9 7-9z"/></svg>Nha khoa Mầm</div><a class="btn" href="#dat-lich">Đặt lịch khám</a></div></header>
+<main><section class="hero"><img src="1.jpg" alt="Phòng điều trị có ghế nha khoa cạnh cửa sổ sáng"><div class="w"><div class="t"><h1>Đi khám răng mà không phải lấy can đảm</h1><p>Bác sĩ giải thích từng bước và báo chi phí trước khi làm. Bạn đồng ý thì mới bắt đầu.</p><a class="btn" href="#dat-lich">Đặt lịch khám</a></div></div></section>
+<section class="tc"><div class="w"><h2>Răng bạn đang thế nào?</h2><div class="g"><div id="ds"></div><div class="kq" aria-live="polite"><h3 id="k1"></h3><p id="k2"></p><dl><dt>Trong lúc chờ khám</dt><dd id="k3"></dd></dl></div></div></div></section>
+<section class="w gia"><img src="2.jpg" alt="Bác sĩ đeo găng cầm mô hình hàm răng"><div><h2>Biết giá trước khi ngồi lên ghế</h2><ul><li>Khám và tư vấn <b>Miễn phí</b></li><li>Lấy cao răng <b>từ 200.000đ</b></li><li>Trám răng <b>từ 300.000đ</b></li><li>Nhổ răng khôn <b>từ 1.200.000đ</b></li><li>Tẩy trắng tại phòng khám <b>từ 1.800.000đ</b></li></ul><p>Giá cuối cùng ghi trong phiếu điều trị sau khi khám.</p></div></section>
+<section class="w vk"><img src="3.jpg" alt="Khay dụng cụ nha khoa trong túi tiệt trùng"><div><h2>Mở túi dụng cụ trước mặt bạn</h2><p>Dụng cụ được hấp tiệt trùng, đóng túi riêng cho từng người. Bác sĩ chỉ mở túi khi bạn đã ngồi vào ghế.</p></div></section>
+<section class="dl" id="dat-lich"><div class="w"><div><h2>Chọn giờ, phòng khám gọi lại xác nhận</h2><p>Thứ 2 đến Chủ nhật, 8:00 đến 20:00<br>12 Đường Mẫu, Quận 1, TP.HCM<br>0900 000 000</p></div><form><label>Họ tên<input required autocomplete="name"></label><label>Số điện thoại<input type="tel" required autocomplete="tel"></label><label>Buổi bạn rảnh<select><option>Sáng</option><option>Chiều</option><option>Tối</option></select></label><button class="btn">Đặt lịch khám</button><p role="status"></p></form></div></section></main>
+<script>
+const D=[['Ê buốt khi uống lạnh','Có thể men răng đã mòn hoặc răng bị sâu','Bác sĩ kiểm tra men răng và chân răng, thường mất khoảng 20 phút.','Dùng bàn chải mềm, tạm tránh đồ quá lạnh và quá chua.'],['Đau nhức về đêm','Nên khám sớm, có thể tủy răng đang viêm','Bác sĩ chụp phim để tìm đúng răng gây đau trước khi điều trị.','Kê cao đầu khi ngủ. Nếu sưng mặt hoặc sốt, hãy đi khám ngay.'],['Chảy máu khi đánh răng','Thường do nướu viêm vì cao răng','Lấy cao răng và hướng dẫn chải răng đúng cách.','Vẫn chải răng nhẹ nhàng mỗi ngày, đừng bỏ qua vùng đang chảy máu.'],['Muốn răng trắng hơn','Cần khám trước để chọn cách phù hợp','Bác sĩ kiểm tra sâu răng và độ nhạy cảm rồi mới tư vấn tẩy trắng.','Hạn chế trà, cà phê và thuốc lá.']];
+const ds=document.getElementById('ds');function chon(i){[...ds.children].forEach((b,k)=>b.setAttribute('aria-pressed',k===i));k1.textContent=D[i][1];k2.textContent=D[i][2];k3.textContent=D[i][3]}
+D.forEach((d,i)=>{const b=document.createElement('button');b.type='button';b.textContent=d[0];b.onclick=()=>chon(i);ds.append(b)});chon(0);
+</script>
+<script src="../chung.js"></script></body></html>

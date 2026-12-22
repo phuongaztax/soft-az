@@ -2,6 +2,16 @@
  * Dữ liệu và xử lý của trang: danh sách dự án, dịch vụ, hỏi đáp,
  * các bài học trong mục Kiến thức (LESSONS_BASE) và bài thêm mới (lessonsExtra).
  */
+// Mẫu landing page. Ảnh chụp 800x600 đặt trong assets/img/mau/, mã nguồn mẫu tự làm ở mau/<id>/, đăng riêng tại az-landing-mau.vercel.app
+const MAU_LP = [
+  { id: 'ke-toan', name: 'Kế toán hộ kinh doanh', desc: 'Có công cụ ước tính thuế và bảng giá. Hợp với dịch vụ kế toán, tư vấn.', url: 'https://dichvuketoanhokinhdoanh.vercel.app/', img: 'assets/img/mau/ke-toan.jpg' },
+  { id: 'spa', name: 'Spa', desc: 'Tông trầm sang trọng, bảng dịch vụ và đặt lịch. Hợp với spa, salon, thẩm mỹ.', url: 'https://ngocuyenspa.vercel.app/', img: 'assets/img/mau/spa.jpg' },
+  { id: 'nha-khoa', name: 'Nha khoa', desc: 'Khách chọn triệu chứng và xem nên làm gì. Hợp với phòng khám.', url: 'https://az-landing-mau.vercel.app/nha-khoa/', img: 'assets/img/mau/nha-khoa.jpg' },
+  { id: 'ca-phe', name: 'Quán cà phê', desc: 'Thực đơn theo nhóm món và giữ chỗ. Hợp với quán ăn, quán nước.', url: 'https://az-landing-mau.vercel.app/ca-phe/', img: 'assets/img/mau/ca-phe.jpg' },
+  { id: 'dien-lanh', name: 'Sửa máy lạnh', desc: 'Tra lỗi nhanh, bảng giá và hẹn thợ. Hợp với dịch vụ sửa chữa tại nhà.', url: 'https://az-landing-mau.vercel.app/dien-lanh/', img: 'assets/img/mau/dien-lanh.jpg' },
+  { id: 'lop-ve', name: 'Lớp học thiếu nhi', desc: 'Chọn tuổi của bé để xem lớp, lịch và học phí. Hợp với trung tâm, lớp năng khiếu.', url: 'https://az-landing-mau.vercel.app/lop-ve/', img: 'assets/img/mau/lop-ve.jpg' }
+];
+
 class Component extends DCLogic {
   constructor(props) { super(props); let done = {}; try { done = JSON.parse(window.localStorage.getItem('az_kt_done') || '{}') || {}; } catch (e) { done = {}; } this.state = { cat: 'all', open: 0, read: -1, les: 0, step: 'video', sl: 0, qi: 0, qpick: -1, score: 0, qdone: false, done, form: 'idle', formText: '' }; }
   // Form tư vấn: có formEndpoint thì gửi vào Google Sheet; không có (hoặc lỗi) thì chuyển sang Zalo.
@@ -24,6 +34,19 @@ class Component extends DCLogic {
       .then((r) => r.json())
       .then((r) => { if (!r.ok) throw new Error('Chưa lưu được'); form.reset(); this.setState({ form: 'sent' }); })
       .catch(() => this.setState({ form: 'error', formText: text }));
+  }
+  // Điền sẵn tên mẫu vào form; giữ nguyên phần khách đã tự viết
+  chonMau(m) {
+    const form = document.querySelector('#lien-he form'), o = form.elements.nhuCau;
+    const rieng = o.value.replace(/^Tôi muốn làm landing page theo mẫu "[^"]*"\.\n?/, '');
+    o.value = 'Tôi muốn làm landing page theo mẫu "' + m.name + '".' + (rieng ? '\n' + rieng : '');
+    document.getElementById('lien-he').scrollIntoView();
+    form.elements.ten.focus({ preventScroll: true });
+  }
+  // Trang vẽ bằng JS nên link dạng /#lien-he phải tự cuộn sau khi vẽ xong
+  componentDidMount() {
+    const el = window.location.hash.length > 1 && document.getElementById(window.location.hash.slice(1));
+    if (el) el.scrollIntoView();
   }
   chep(text) {
     const t = document.createElement('textarea');
@@ -141,6 +164,7 @@ class Component extends DCLogic {
       nextArt: () => this.setState({ read: (st.read + 1) % Math.max(1, reads.length) })
     };
     return {
+      mauLP: MAU_LP.map((m) => ({ ...m, chon: () => this.chonMau(m) })),
       guiYeuCau: (e) => this.guiYeuCau(e),
       dangGui: st.form === 'sending', nutGui: st.form === 'sending' ? 'Đang gửi…' : 'Gửi yêu cầu – nhận tư vấn',
       formMsg: { zalo: 'Đã chép nội dung. Bạn dán vào khung chat Zalo rồi bấm gửi để hoàn tất.', 'zalo-tay': 'Bạn chép nội dung dưới đây, dán vào khung chat Zalo rồi bấm gửi để hoàn tất.', sent: 'Đã nhận yêu cầu. Chúng tôi sẽ liên hệ với bạn sớm.', error: 'Chưa gửi được. Bạn chép nội dung dưới đây và gửi qua Zalo giúp chúng tôi.' }[st.form] || '',
@@ -156,12 +180,12 @@ class Component extends DCLogic {
         pick: () => this.setState({ cat: id })
       })),
       services: [
-        { n: '01', title: 'Website & landing page', desc: 'Trang giới thiệu dịch vụ chuẩn SEO, có form thu khách, đẹp trên điện thoại.' },
+        { n: '01', title: 'Landing page', desc: 'Một trang giới thiệu dịch vụ, có form nhận khách, đẹp trên điện thoại. Chọn mẫu có sẵn rồi thay nội dung của bạn.', href: '#landing-page', link: 'Xem các mẫu' },
         { n: '02', title: 'Web app quản lý nội bộ', desc: 'Thay các file Excel rời rạc bằng một phần mềm dùng chung, có phân quyền.' },
         { n: '03', title: 'Phần mềm kế toán – thuế', desc: 'Sổ sách theo TT99, TT58, TT200; bảng lương, quyết toán TNCN, thuế nhà thầu.' },
         { n: '04', title: 'Tự động hóa công việc', desc: 'Đọc hóa đơn, tổng hợp số liệu, tự sinh mẫu biểu và hợp đồng.' },
         { n: '05', title: 'Nâng cấp dự án có sẵn', desc: 'Sửa lỗi, thêm tính năng, làm mới giao diện cho web đang chạy.' },
-        { n: '06', title: 'Tên miền & hosting', desc: 'Tư vấn tên miền, đưa web lên mạng, tối ưu chi phí duy trì.' }
+        { n: '06', title: 'Website, tên miền & hosting', desc: 'Website nhiều trang, tư vấn tên miền, đưa web lên mạng, tối ưu chi phí duy trì.' }
       ],
       faqs: faqData.map(([q, a], i) => ({
         q, a,

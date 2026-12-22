@@ -11,6 +11,8 @@ Trang tĩnh một trang giới thiệu dịch vụ làm web app, kèm mục Ki�
 |---|---|
 | Chữ, màu, bố cục, bảng giá, thẻ SEO | `index.html` |
 | Dự án (`projects`), hỏi đáp (`faqData`), dịch vụ (`services`), xử lý form (`guiYeuCau`) | `js/app.js` |
+| Danh sách mẫu landing page (`MAU_LP`) | `js/app.js` |
+| Trang mẫu landing page | `mau/<id>/index.html`, dùng chung `mau/chung.css`, `mau/chung.js` |
 | Bài học | `js/app.js`, dùng skill `them-bai-hoc` |
 | Số Zalo, nơi nhận form | `js/config.js` |
 | Lưu form vào Google Sheet | `tools/google-sheet-form.gs` |
@@ -30,3 +32,6 @@ Giao diện nằm trong `<template id="tpl">`, giá trị lấy từ `renderVals
 - `js/app.js` có một dòng dài hơn 27.000 ký tự (`LESSONS_BASE`): tìm bằng grep, đừng đọc cả file.
 - Không tự đặt giá, thời hạn hay cam kết với khách. Thiếu thông tin thì hỏi chủ trang.
 - Trang công khai: không để khóa bí mật trong mã.
+- Trang trong `mau/` dùng tên, giá, số điện thoại ví dụ, có `noindex` và thanh "Trang mẫu". Không thêm đánh giá khách hàng hay số liệu bịa. Mỗi mẫu có phong cách riêng, không dùng chung màu và phông.
+- Thư mục `mau/` được đăng riêng lên Vercel (dự án `az-landing-mau`). Sửa mẫu xong phải đăng lại: `cd mau && vercel deploy --prod`. Thêm mẫu thì thêm vào `MAU_LP` kèm ảnh chụp 800x600.
+- Ảnh trang mẫu do Codex tạo (`1.jpg`–`3.jpg` trong từng thư mục).

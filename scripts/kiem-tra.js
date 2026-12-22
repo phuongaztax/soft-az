@@ -10,7 +10,13 @@ for (const f of fs.readdirSync(path.join(root, 'js')).filter((x) => x.endsWith('
 }
 for (const [f, s] of [['index.html', html], ['js/app.js', app]]) {
   for (const m of s.match(/\[(GIÁ|SỐ [A-ZÀ-Ỹ]+|TÊN [A-ZÀ-Ỹ]+|LINK)\]/g) || []) err(f + ' còn chữ mẫu ' + m);
-  for (const m of new Set(s.match(/(?:assets|js)\/[\w./-]+\.\w+/g) || [])) if (!fs.existsSync(path.join(root, m))) err(f + ' gọi file không tồn tại: ' + m);
+  for (const m of new Set(s.match(/(?:assets|js|mau)\/[\w./-]+\.\w+/g) || [])) if (!fs.existsSync(path.join(root, m))) err(f + ' gọi file không tồn tại: ' + m);
+}
+
+for (const d of fs.readdirSync(path.join(root, 'mau'), { withFileTypes: true }).filter((x) => x.isDirectory() && !x.name.startsWith('.'))) {
+  const f = 'mau/' + d.name + '/index.html', s = read(f);
+  if (!app.includes("id: '" + d.name + "'")) err(f + ' chưa có trong MAU_LP (js/app.js)');
+  for (const m of s.matchAll(/(?:src|href)="(?!https?:|#|data:)([^"?#]+)/g)) if (!fs.existsSync(path.join(root, 'mau', d.name, m[1]))) err(f + ' gọi file không tồn tại: ' + m[1]);
 }
 
 let lessons = [];
