@@ -12,7 +12,9 @@ Trang web tĩnh (HTML + CSS + JavaScript thuần), không cần cài đặt thư
 ## Cấu trúc thư mục
 ```
 index.html          Khuôn mẫu trang: chữ, màu, bố cục (nằm trong <template id="tpl">)
-js/app.js           Dữ liệu và xử lý: dự án, dịch vụ, hỏi đáp, các bài học, trắc nghiệm
+js/app.js           Dữ liệu và xử lý trang chính: dự án, dịch vụ, hỏi đáp
+kien-thuc.html      Trang Kiến thức (giao diện ở css/kien-thuc.css, xử lý ở js/kien-thuc.js)
+js/bai-hoc.js       Nội dung các bài học, trắc nghiệm, bốn chặng và lộ trình
 js/config.js        Số Zalo, nơi nhận form
 js/runtime.js       Bộ hiển thị nhỏ (không cần sửa)
 assets/img/         Ảnh minh họa
@@ -24,8 +26,8 @@ assets/tai-lieu/    File PDF và PowerPoint cho người học tải về
 - **Chữ, tiêu đề, số điện thoại, bảng giá:** tìm trong `index.html` (Ctrl+F), ví dụ tìm `Liên hệ` (giá) hoặc `0941 228 567`.
 - **Danh sách dự án:** `js/app.js`, mảng `projects`. Dự án có link thêm `live: true, url: '...'`.
 - **Câu hỏi thường gặp:** `js/app.js`, mảng `faqData`.
-- **Bài học trong mục Kiến thức:** `js/app.js`, mảng `LESSONS_BASE` (4 bài có slide).
-  Thêm bài mới vào mảng `lessonsExtra` (giữa `/* BAI_HOC_START */` và `/* BAI_HOC_END */`); bài không có ảnh slide sẽ được trang tự dựng slide từ phần ghi nhớ.
+- **Bài học trong mục Kiến thức:** `js/bai-hoc.js`, mảng `LESSONS_BASE` (4 bài có slide ảnh).
+  Thêm bài mới vào mảng `lessonsExtra` (giữa `/* BAI_HOC_START */` và `/* BAI_HOC_END */`) và đặt vào một chặng trong `CHANG`.
 
 ## Cú pháp khuôn mẫu trong index.html
 - `{{ten}}` chèn giá trị từ `renderVals()` trong `js/app.js`.

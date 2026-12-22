@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kiến thức làm web cho người mới – AZ App Studio</title>
+<meta name="description" content="12 bài học miễn phí bằng tiếng Việt: Docker, SQL, PostgreSQL, Vercel, Netlify, Cloudflare, Live Server, Graphify, GitHub, AI. Có ví dụ và trắc nghiệm.">
+<link rel="canonical" href="https://soft-az.online/kien-thuc.html">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#F2F3EE">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="vi_VN">
+<meta property="og:site_name" content="AZ App Studio">
+<meta property="og:title" content="Kiến thức làm web cho người mới">
+<meta property="og:description" content="12 bài học miễn phí, từ ý tưởng đến lúc trang web có khách xem.">
+<meta property="og:url" content="https://soft-az.online/kien-thuc.html">
+<meta property="og:image" content="https://soft-az.online/assets/img/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/kien-thuc.css">
+</head>
+<body>
+<div id="app"></div>
+<noscript><div class="khung" style="padding-block:48px"><h1>Kiến thức làm web cho người mới</h1><p>Các bài học: Web app, HTML – CSS – JavaScript, AI, GitHub, Live Server, Graphify, SQL, PostgreSQL, Docker, Netlify, Vercel, Cloudflare. Hãy bật JavaScript để đọc bài.</p><p><a href="index.html">Về trang chủ AZ App Studio</a></p></div></noscript>
+
+<!-- KHUÔN MẪU: nội dung bài ở js/bai-hoc.js, xử lý ở js/kien-thuc.js, màu và bố cục ở css/kien-thuc.css -->
+<template id="tpl">
+<header class="khung dau">
+<a class="logo" href="index.html"><span>AZ</span>AZ App Studio</a>
+<nav aria-label="Điều hướng"><a href="index.html">Trang chủ</a><a href="#" aria-current="page">Kiến thức</a></nav>
+<a class="nut" href="index.html#lien-he">Nhận báo giá</a>
+</header>
+
+<sc-if value="{{laBanDo}}">
+<main class="khung">
+<div class="mo">
+<div>
+<h1 tabindex="-1">Đường đi của một trang web</h1>
+<p>{{soBai}} bài học miễn phí, viết cho người không rành công nghệ. Bốn chặng dưới đây đi từ ý tưởng đến lúc có khách xem.</p>
+</div>
+<div class="tien"><b>{{tienDo}}</b><div class="thanh"><i style="width: {{phanTram}}"></i></div><small>Tiến độ lưu trên trình duyệt này. {{capNhat}}.</small></div>
+</div>
+<div class="lo" role="group" aria-label="Chọn lộ trình theo mục đích"><span>Bạn đến đây vì:</span>
+<sc-for list="{{loTrinh}}" as="r"><button type="button" aria-pressed="{{r.chon}}" onClick="{{r.bam}}">{{r.ten}}</button></sc-for>
+</div>
+<div class="bando">
+<sc-for list="{{chang}}" as="c">
+<section class="chang" style="--m: {{c.mau}}">
+<header><h2>{{c.ten}}</h2><p>{{c.mo}}</p></header>
+<ol class="ga"><sc-for list="{{c.ds}}" as="b"><li><a href="{{b.href}}" class="{{b.lop}}"><span class="cham" aria-hidden="true">{{b.so}}</span><b>{{b.ten}}</b><span class="t">{{b.tom}}</span><sc-if value="{{b.diem}}"><span class="d">{{b.diem}}</span></sc-if></a></li></sc-for></ol>
+</section>
+</sc-for>
+</div>
+</main>
+</sc-if>
+
+<sc-if value="{{laBai}}">
+<div class="khung baihoc" style="--m: {{mau}}">
+<aside class="muc"><a href="#">Xem bản đồ các bài</a>
+<div><sc-for list="{{chang}}" as="c"><section style="--m: {{c.mau}}"><h2>{{c.ten}}</h2><ol><sc-for list="{{c.ds}}" as="b"><li><a href="{{b.href}}" aria-current="{{b.day}}">{{b.ten}}<sc-if value="{{b.xong}}"><i aria-label="đã xong">✓</i></sc-if></a></li></sc-for></ol></section></sc-for></div>
+</aside>
+<main class="than">
+<div class="bia"><div class="c">Chặng {{tenChang}}</div><h1 tabindex="-1">{{L.title}}</h1><p>{{L.desc}}</p></div>
+<div class="nhay" role="group" aria-label="Đi tới phần"><sc-for list="{{nhay}}" as="j"><button type="button" onClick="{{j.di}}">{{j.ten}}</button></sc-for></div>
+
+<sc-if value="{{coSoDo}}"><ol class="sodo"><sc-for list="{{L.soDo}}" as="s"><li><b>{{s.t}}</b><span>{{s.d}}</span></li></sc-for></ol></sc-if>
+
+<sc-if value="{{coSlide}}">
+<section id="p-slide" class="slide"><h2>Slide bài học</h2>
+<img src="{{slide}}" alt="{{slideAlt}}">
+<div class="dk"><button type="button" class="nut nhe" onClick="{{lui}}">Trang trước</button><span>{{slideSo}}</span><button type="button" class="nut" onClick="{{toi}}">Trang sau</button>
+<sc-if value="{{L.pdf}}"><a class="xa" href="{{L.pdf}}" download="">Tải PDF</a><a href="{{L.pptx}}" download="">Tải PowerPoint</a></sc-if></div>
+</section>
+</sc-if>
+
+<sc-if value="{{coPhan}}">
+<section id="p-noidung" class="chu"><h2>Nội dung</h2>
+<sc-for list="{{phan}}" as="s"><div><h3>{{s.h}}</h3>
+<sc-for list="{{s.p}}" as="p"><p><sc-for list="{{p}}" as="x"><sc-if value="{{x.c}}"><code>{{x.c}}</code></sc-if><sc-if value="{{x.b}}"><strong>{{x.b}}</strong></sc-if><sc-if value="{{x.t}}">{{x.t}}</sc-if></sc-for></p></sc-for>
+<sc-if value="{{s.coDs}}"><ul class="ds"><sc-for list="{{s.ds}}" as="p"><li><sc-for list="{{p}}" as="x"><sc-if value="{{x.c}}"><code>{{x.c}}</code></sc-if><sc-if value="{{x.b}}"><strong>{{x.b}}</strong></sc-if><sc-if value="{{x.t}}">{{x.t}}</sc-if></sc-for></li></sc-for></ul></sc-if>
+<sc-if value="{{s.ma}}"><pre tabindex="0">{{s.ma}}</pre></sc-if>
+<sc-for list="{{s.p2}}" as="p"><p><sc-for list="{{p}}" as="x"><sc-if value="{{x.c}}"><code>{{x.c}}</code></sc-if><sc-if value="{{x.b}}"><strong>{{x.b}}</strong></sc-if><sc-if value="{{x.t}}">{{x.t}}</sc-if></sc-for></p></sc-for>
+</div></sc-for>
+</section>
+</sc-if>
+
+<sc-if value="{{coThu}}">
+<section id="p-lenh"><h2>Lệnh hay dùng</h2>
+<div class="thu"><div class="tab"><sc-for list="{{thu}}" as="t"><button type="button" aria-pressed="{{t.chon}}" onClick="{{t.bam}}">{{t.ten}}</button></sc-for></div>
+<div class="lenh"><pre tabindex="0">{{T.lenh}}</pre><button type="button" onClick="{{chep}}">{{nutChep}}</button></div>
+<div class="kq" role="status"><b>Kết quả minh họa</b><pre tabindex="0">{{T.kq}}</pre></div></div>
+</section>
+</sc-if>
+
+<section id="p-nho"><h2>Ghi nhớ</h2><ul class="nho"><sc-for list="{{L.recap}}" as="r"><li>{{r}}</li></sc-for></ul></section>
+
+<sc-if value="{{coMeo}}"><section><h2>Mẹo áp dụng ngay</h2><sc-for list="{{L.tips}}" as="m"><div class="meo"><b>{{m.title}}</b><p>{{m.body}}</p><sc-if value="{{m.code}}"><pre>{{m.code}}</pre></sc-if></div></sc-for></section></sc-if>
+
+<sc-if value="{{coDoc}}"><section><h2>Đọc thêm</h2><sc-for list="{{doc}}" as="d"><div class="doc"><button type="button" aria-expanded="{{d.mo}}" onClick="{{d.bam}}"><b>{{d.title}}</b><span>{{d.sum}}</span><em>{{d.nut}}</em></button><sc-if value="{{d.mo}}"><div class="chu"><sc-for list="{{d.body}}" as="p"><p>{{p}}</p></sc-for></div></sc-if></div></sc-for></section></sc-if>
+
+<section id="p-quiz"><h2>Trắc nghiệm</h2><div class="quiz">
+<sc-if value="{{dangLam}}">
+<div class="q"><span>Câu {{cauSo}} trên {{soCau}}</span><span>Đúng {{diem}}</span></div><div class="thanh"><i style="width: {{quizPt}}"></i></div>
+<h3>{{Q.q}}</h3>
+<div class="o"><sc-for list="{{luaChon}}" as="o"><button type="button" class="{{o.lop}}" onClick="{{o.bam}}">{{o.chu}}</button></sc-for></div>
+<div role="status"><sc-if value="{{daChon}}"><p class="gt"><strong>{{nhanXet}}</strong> {{Q.why}}</p></sc-if></div>
+<sc-if value="{{daChon}}"><button type="button" class="nut" onClick="{{cauSau}}">{{nutCau}}</button></sc-if>
+</sc-if>
+<sc-if value="{{lamXong}}"><div class="diem">{{diem}}/{{soCau}}</div><p>{{loiKet}}</p><button type="button" class="nut nhe" onClick="{{lamLai}}">Làm lại</button></sc-if>
+</div></section>
+
+<section id="p-link"><h2>Tài liệu chính thức</h2><ul class="link"><sc-for list="{{L.sources}}" as="s"><li><a href="{{s.url}}" target="_blank" rel="noopener"><b>{{s.t}}</b><span>{{s.d}} Tiếng Anh, mở trong tab mới.</span></a></li></sc-for></ul></section>
+
+<div class="tiep"><a class="nut nhe" href="#">Xem bản đồ</a><sc-if value="{{baiSau}}"><a class="nut" href="{{baiSau.href}}">Bài tiếp: {{baiSau.ten}}</a></sc-if></div>
+</main>
+</div>
+</sc-if>
+
+<footer class="cuoi"><div class="khung"><div><b>Muốn có người làm giúp?</b><p>Kể công việc của bạn, chúng tôi tư vấn miễn phí. Điện thoại, Zalo: 0941 228 567</p></div><a class="nut" href="index.html#lien-he">Gửi yêu cầu</a></div></footer>
+</template>
+
+<script src="js/runtime.js"></script>
+<script src="js/bai-hoc.js"></script>
+<script src="js/kien-thuc.js"></script>
+</body>
+</html>
