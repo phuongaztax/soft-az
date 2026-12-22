@@ -1,0 +1,42 @@
+# AZ App Studio – Website giới thiệu dịch vụ làm web app
+
+Trang web tĩnh (HTML + CSS + JavaScript thuần), không cần cài đặt thư viện hay build.
+
+## Mở trong VS Code
+1. Giải nén thư mục `az-app-studio`, rồi trong VS Code chọn **File → Open Folder…** và chọn thư mục này.
+2. Cài tiện ích **Live Server** (của Ritwick Dey) nếu chưa có.
+3. Bấm chuột phải vào `index.html` → **Open with Live Server**. Trang mở trên trình duyệt và tự tải lại khi bạn sửa file.
+
+> Nên mở bằng Live Server thay vì bấm đúp vào file, để video và tải file hoạt động đúng.
+
+## Cấu trúc thư mục
+```
+index.html          Khuôn mẫu trang: chữ, màu, bố cục (nằm trong <template id="tpl">)
+js/app.js           Dữ liệu và xử lý: dự án, dịch vụ, hỏi đáp, các bài học, trắc nghiệm
+js/runtime.js       Bộ hiển thị nhỏ (không cần sửa)
+assets/img/         Ảnh minh họa
+assets/slides/      Ảnh từng trang slide của 4 bài học
+assets/video/       Video bài học và ảnh bìa video
+assets/tai-lieu/    File PDF và PowerPoint cho người học tải về
+```
+
+## Sửa nội dung thường gặp
+- **Chữ, tiêu đề, số điện thoại, bảng giá:** tìm trong `index.html` (Ctrl+F), ví dụ tìm `[GIÁ]` hoặc `0941 228 567`.
+- **Danh sách dự án:** `js/app.js`, mảng `projects`. Dự án có link thêm `live: true, url: '...'`.
+- **Câu hỏi thường gặp:** `js/app.js`, mảng `faqData`.
+- **Bài học trong mục Kiến thức:** `js/app.js`, mảng `LESSONS_BASE` (4 bài có video, slide).
+  Thêm bài mới vào mảng `lessonsExtra` (giữa `/* BAI_HOC_START */` và `/* BAI_HOC_END */`); bài không có ảnh slide sẽ được trang tự dựng slide từ phần ghi nhớ.
+
+## Cú pháp khuôn mẫu trong index.html
+- `{{ten}}` chèn giá trị từ `renderVals()` trong `js/app.js`.
+- `<sc-for list="{{danhSach}}" as="x">…</sc-for>` lặp danh sách.
+- `<sc-if value="{{dieuKien}}">…</sc-if>` chỉ hiện khi điều kiện đúng.
+- `onClick="{{hamXuLy}}"` gắn sự kiện bấm.
+
+## Đưa lên mạng
+Tải cả thư mục lên hosting tĩnh (hosting cPanel, Netlify, Vercel, GitHub Pages…). File chính là `index.html`.
+
+## Lưu ý
+- Form "Gửi yêu cầu tư vấn" hiện chỉ là giao diện, chưa gửi đi đâu. Cần nối với email, Google Sheet hoặc Zalo.
+- Tiến độ học (bài đã xong, điểm) được lưu trên trình duyệt của từng người học (localStorage).
+- Phông chữ Be Vietnam Pro và JetBrains Mono tải từ Google Fonts nên cần Internet.
