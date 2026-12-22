@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AZ App Studio – Làm web app theo yêu cầu</title>
-<meta name="description" content="AZ App Studio – làm web app, phần mềm quản lý và website theo yêu cầu. Góc kiến thức công nghệ miễn phí: video, slide, trắc nghiệm.">
+<meta name="description" content="AZ App Studio – làm web app, phần mềm quản lý và website theo yêu cầu. Góc kiến thức công nghệ miễn phí: slide, trắc nghiệm, tài liệu tải về.">
 <link rel="canonical" href="https://soft-az.online/">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <meta name="theme-color" content="#0B0D12">
@@ -259,7 +259,7 @@ input,textarea{font:inherit}
 <div style="max-width: 720px">
 <span style="font-family: 'JetBrains Mono', monospace; font-size: 14px; color: #C6F432">// kiến thức</span>
 <h2 style="margin: 10px 0 12px; font-size: 48px; line-height: 1.1; font-weight: 900; letter-spacing: -1.2px">Học công nghệ theo lộ trình</h2>
-<p style="margin: 0; font-size: 18px; color: #B4B7AF; line-height: 1.6">Mỗi bài học gồm 5 bước: xem video, lướt slide, ghi nhớ ý chính, làm trắc nghiệm và đọc thêm tài liệu chính thức. Miễn phí, học theo tốc độ của bạn.</p>
+<p style="margin: 0; font-size: 18px; color: #B4B7AF; line-height: 1.6">Mỗi bài học gồm 4 bước: lướt slide, ghi nhớ ý chính, làm trắc nghiệm và đọc thêm tài liệu chính thức. Miễn phí, học theo tốc độ của bạn.</p>
 </div>
 <div style="min-width: 240px; display: flex; flex-direction: column; gap: 8px">
 <span style="font-size: 14px; font-weight: 600; color: #E3E5DE">{{progressText}}</span>
@@ -288,17 +288,13 @@ input,textarea{font:inherit}
 <p style="margin: 0; font-size: 16px; line-height: 1.6; color: #B4B7AF">{{lesDesc}}</p>
 </div>
 <div role="tablist" style="display: flex; flex-wrap: wrap; gap: 8px">
-<sc-for list="{{steps}}" as="t" hint-placeholder-count="5">
+<sc-for list="{{steps}}" as="t" hint-placeholder-count="4">
 <button type="button" role="tab" aria-selected="{{t.on}}" onClick="{{t.pick}}" style="font: inherit; font-size: 15px; font-weight: 700; padding: 10px 18px; min-height: 44px; border-radius: 12px; cursor: pointer; background: {{t.bg}}; color: {{t.fg}}; border: 1px solid {{t.bd}}">{{t.label}}</button>
 </sc-for>
 </div>
 
-<sc-if value="{{sVideo}}" hint-placeholder-val="{{true}}">
-<sc-if value="{{hasVideo}}" hint-placeholder-val="{{true}}">
+<sc-if value="{{sVideo}}" hint-placeholder-val="{{false}}">
 <video src="{{videoSrc}}" poster="{{videoPoster}}" controls preload="metadata" playsinline style="width: 100%; aspect-ratio: 16 / 9; display: block; border-radius: 16px; background: #0B0D12; border: 1px solid #2A2F3A"></video>
-<p style="margin: 0; font-size: 14px; color: #8E918A">Video có phụ đề tiếng Việt, dài khoảng 1–2 phút. Bật âm thanh không bắt buộc.</p>
-</sc-if>
-<sc-if value="{{noVideo}}" hint-placeholder-val="{{false}}"><div style="background: #0B0D12; border-radius: 16px; padding: 28px; font-size: 16px; color: #C9CBC4">Video cho bài này đang được chuẩn bị. Bạn có thể bắt đầu từ bước Ghi nhớ.</div></sc-if>
 </sc-if>
 
 <sc-if value="{{sSlide}}" hint-placeholder-val="{{false}}">

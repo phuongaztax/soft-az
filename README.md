@@ -7,7 +7,7 @@ Trang web tĩnh (HTML + CSS + JavaScript thuần), không cần cài đặt thư
 2. Cài tiện ích **Live Server** (của Ritwick Dey) nếu chưa có.
 3. Bấm chuột phải vào `index.html` → **Open with Live Server**. Trang mở trên trình duyệt và tự tải lại khi bạn sửa file.
 
-> Nên mở bằng Live Server thay vì bấm đúp vào file, để video và tải file hoạt động đúng.
+> Nên mở bằng Live Server thay vì bấm đúp vào file, để trang và tải file hoạt động đúng.
 
 ## Cấu trúc thư mục
 ```
@@ -17,7 +17,6 @@ js/config.js        Số Zalo, nơi nhận form
 js/runtime.js       Bộ hiển thị nhỏ (không cần sửa)
 assets/img/         Ảnh minh họa
 assets/slides/      Ảnh từng trang slide của 4 bài học
-assets/video/       Video bài học và ảnh bìa video
 assets/tai-lieu/    File PDF và PowerPoint cho người học tải về
 ```
 
@@ -25,7 +24,7 @@ assets/tai-lieu/    File PDF và PowerPoint cho người học tải về
 - **Chữ, tiêu đề, số điện thoại, bảng giá:** tìm trong `index.html` (Ctrl+F), ví dụ tìm `Liên hệ` (giá) hoặc `0941 228 567`.
 - **Danh sách dự án:** `js/app.js`, mảng `projects`. Dự án có link thêm `live: true, url: '...'`.
 - **Câu hỏi thường gặp:** `js/app.js`, mảng `faqData`.
-- **Bài học trong mục Kiến thức:** `js/app.js`, mảng `LESSONS_BASE` (4 bài có video, slide).
+- **Bài học trong mục Kiến thức:** `js/app.js`, mảng `LESSONS_BASE` (4 bài có slide).
   Thêm bài mới vào mảng `lessonsExtra` (giữa `/* BAI_HOC_START */` và `/* BAI_HOC_END */`); bài không có ảnh slide sẽ được trang tự dựng slide từ phần ghi nhớ.
 
 ## Cú pháp khuôn mẫu trong index.html

@@ -35,7 +35,7 @@ const lessonsExtra = [
 
 | Trường | Khi có | Khi bỏ trống |
 |---|---|---|
-| `video`, `poster` | `assets/video/bai-N.mp4`, `bai-N-poster.jpg` | Trang báo bài chưa có video |
+| `video`, `poster` | `assets/video/bai-N.mp4`, `bai-N-poster.jpg` | Ẩn bước Video. Chỉ thêm video có tiếng |
 | `slides` | Mảng ảnh `assets/slides/baiN/01.jpg`… | Tự dựng slide từ `recap` và `tips` |
 | `pdf`, `pptx` | Đi cùng nhau: `assets/tai-lieu/Bai-N.pdf`, `.pptx` | Ẩn nút tải |
 | `cover`, `readings[].img` | Ảnh trong `assets/img/` | Tự chọn ảnh có sẵn |
@@ -52,4 +52,4 @@ Bốn bài hiện có dùng 6 ý `recap`, 2–3 `tips`, 8 câu `quiz`: giữ m�
 
 1. Sửa ngày trong `capNhat`.
 2. Chạy `node scripts/kiem-tra.js`, sửa đến khi báo Đạt.
-3. Mở trang, bấm qua đủ 5 bước của bài mới và làm hết trắc nghiệm.
+3. Mở trang, bấm qua đủ các bước của bài mới và làm hết trắc nghiệm.
